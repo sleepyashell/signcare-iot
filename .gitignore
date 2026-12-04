@@ -3,3 +3,14 @@
 .vscode/c_cpp_properties.json
 .vscode/launch.json
 .vscode/ipch
+
+# Environment & secrets
+.env
+
+# Python & Streamlit dashboard
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+dashboard/logs/*.db
+dashboard/logs/*.csv

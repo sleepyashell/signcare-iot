@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "author": "SignCare Team",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "board-ssd1306",
+      "id": "oled",
+      "top": -110,
+      "left": 240,
+      "attrs": { "i2cAddress": "0x3c" }
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr",
+      "top": -90,
+      "left": -340,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_led1",
+      "top": 60,
+      "left": -210,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_status1",
+      "top": 20,
+      "left": -310,
+      "attrs": { "color": "green", "label": "Indikator 1 (D26)" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_led2",
+      "top": 120,
+      "left": -210,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_status2",
+      "top": 85,
+      "left": -310,
+      "attrs": { "color": "red", "label": "Indikator 2 / Darurat (D27)" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_warm",
+      "top": 180,
+      "left": -210,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_warm",
+      "top": 150,
+      "left": -310,
+      "attrs": { "color": "yellow", "label": "LED Redup Hangat (D32)" }
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "ultrasonic",
+      "top": 70,
+      "left": 260,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_div1",
+      "top": 185,
+      "left": 155,
+      "attrs": { "value": "1000" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_div2",
+      "top": 235,
+      "left": 155,
+      "attrs": { "value": "2000" }
+    }
+  ],
+  "connections": [
+    [ "oled:VCC", "esp:3V3", "red", [] ],
+    [ "oled:GND", "esp:GND.1", "black", [] ],
+    [ "oled:SDA", "esp:D21", "blue", [] ],
+    [ "oled:SCL", "esp:D22", "yellow", [] ],
+
+    [ "ldr:VCC", "esp:3V3", "red", [] ],
+    [ "ldr:GND", "esp:GND.2", "black", [] ],
+    [ "ldr:AO", "esp:D34", "purple", [] ],
+
+    [ "esp:D26", "r_led1:1", "green", [] ],
+    [ "r_led1:2", "led_status1:A", "green", [] ],
+    [ "led_status1:C", "esp:GND.2", "black", [] ],
+
+    [ "esp:D27", "r_led2:1", "red", [] ],
+    [ "r_led2:2", "led_status2:A", "red", [] ],
+    [ "led_status2:C", "esp:GND.2", "black", [] ],
+
+    [ "esp:D32", "r_warm:1", "gold", [] ],
+    [ "r_warm:2", "led_warm:A", "gold", [] ],
+    [ "led_warm:C", "esp:GND.2", "black", [] ],
+
+    [ "ultrasonic:VCC", "esp:VIN", "red", [] ],
+    [ "ultrasonic:GND", "esp:GND.1", "black", [] ],
+    [ "ultrasonic:TRIG", "esp:D18", "cyan", [] ],
+    [ "ultrasonic:ECHO", "r_div1:1", "orange", [] ],
+    [ "r_div1:2", "esp:D19", "orange", [] ],
+    [ "r_div1:2", "r_div2:1", "orange", [] ],
+    [ "r_div2:2", "esp:GND.1", "black", [] ]
+  ],
+  "dependencies": {}
+}

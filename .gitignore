@@ -7,6 +7,7 @@ compile_commands.json
 
 # Environment & secrets
 .env
+include/secrets.h
 
 # Python & Streamlit dashboard
 __pycache__/
@@ -15,3 +16,5 @@ __pycache__/
 venv/
 dashboard/logs/*.db
 dashboard/logs/*.csv
+PEMBAGIAN_TUGAS.md
+

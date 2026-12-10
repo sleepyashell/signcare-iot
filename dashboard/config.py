@@ -19,30 +19,24 @@ LOGS_DIR.mkdir(parents=True, exist_ok=True)
 
 load_dotenv(ROOT_DIR / ".env")
 
-# --- Kontrak 6 Kelas Resmi (PRD Section 2 & 3.1) ---
+# --- Kontrak 4 Kelas Resmi (PRD Section 2 & 3.1) ---
 VALID_LABELS: tuple[str, ...] = (
     "Netral",
-    "Darurat",
-    "Nyeri",
-    "Minum",
+    "Tolong",
     "Toilet",
-    "Panggil_Perawat",
+    "Sakit",
 )
 
 ACTIONABLE_LABELS: tuple[str, ...] = (
-    "Darurat",
-    "Nyeri",
-    "Minum",
+    "Tolong",
+    "Sakit",
     "Toilet",
-    "Panggil_Perawat",
 )
 
 LABEL_PRIORITY: dict[str, str] = {
-    "Darurat": "Tinggi",
-    "Nyeri": "Sedang",
-    "Minum": "Biasa",
+    "Tolong": "Tinggi",
+    "Sakit": "Sedang",
     "Toilet": "Biasa",
-    "Panggil_Perawat": "Biasa",
 }
 
 PRIORITY_ORDER: dict[str, int] = {
@@ -52,11 +46,9 @@ PRIORITY_ORDER: dict[str, int] = {
 }
 
 LABEL_DISPLAY: dict[str, str] = {
-    "Darurat": "DARURAT",
-    "Nyeri": "Nyeri / Kesakitan",
-    "Minum": "Minta Minum",
+    "Tolong": "TOLONG (Darurat)",
+    "Sakit": "Sakit / Nyeri",
     "Toilet": "Bantuan Toilet",
-    "Panggil_Perawat": "Panggil Perawat",
     "Netral": "Netral",
 }
 

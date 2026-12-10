@@ -119,7 +119,7 @@
     $("distTotalLabel").textContent = `${total} panggilan`;
     $("segLabelBiasa").textContent = `Biasa ${pBiasa}%`;
     $("segLabelSedang").textContent = `Sedang ${pSedang}%`;
-    $("segLabelTinggi").textContent = `Darurat ${pTinggi}%`;
+    $("segLabelTinggi").textContent = `Tolong ${pTinggi}%`;
 
     const segBiasa = $("segBiasa");
     const segSedang = $("segSedang");
@@ -222,7 +222,7 @@
 
     $("kpiEmergency").textContent = data.kpis.darurat_aktif;
     if (data.kpis.darurat_aktif > 0) {
-      setStatusPill("kpiEmergencyBadge", "red", ICONS.alert, "Darurat");
+      setStatusPill("kpiEmergencyBadge", "red", ICONS.alert, "Tolong");
     } else {
       setStatusPill("kpiEmergencyBadge", "green", ICONS.shield, "Aman");
     }

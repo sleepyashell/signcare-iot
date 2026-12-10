@@ -27,7 +27,7 @@
   - Pastikan topik & payload `signcare/bed/{bed_id}/call`, `status` (termasuk LWT `online: false`), dan `ack` sesuai kontrak di `PRD.md` Bagian 5.2.
   - Uji tombol **`"Menuju"`** hingga muncul `"Perawat sedang menuju"` di OLED/Wokwi.
 - [ ] **Verifikasi fitur & guardrails dashboard:**
-  - Alert suara otomatis (dibedakan/lebih tegas untuk prioritas `Tinggi`/`Darurat`).
+  - Alert suara otomatis (dibedakan/lebih tegas untuk prioritas `Tinggi`/`Tolong`).
   - *Graceful degradation*: sistem & Mode Simulasi tetap berjalan penuh meski API key LLM kosong atau offline.
   - Pastikan `.env` tidak pernah ter-commit (hanya `.env.example`).
 - [ ] **Finalisasi & Laporan:** satukan hasil log *shift*, grafik dashboard, dan bantu penyusunan laporan `.docx` serta video demo `.mp4`.
@@ -42,11 +42,11 @@
   - Buat simulasi Wokwi dengan komponen: ESP32 DevKit, HC-SR04, LDR, OLED 0.96" I2C (`0x3C`), LED indikator, dan LED redup hangat (**0 tombol & 0 buzzer**).
 - [ ] **Parser UART (`GPIO 16` / RX2):**
   - Baca format `#<LABEL>,<CONFIDENCE>\n` dari ESP32-CAM dan abaikan *boot-garbage* (baris tanpa awalan `#`).
-  - Validasi hanya 6 kelas resmi (`Netral`, `Darurat`, `Nyeri`, `Minum`, `Toilet`, `Panggil_Perawat`).
+  - Validasi hanya 4 kelas resmi (`0: Netral`, `1: Tolong`, `2: Toilet`, `3: Sakit`).
 - [ ] **State Machine Sisi Kasur (`PRD.md` Bagian 3.2):**
-  - **HC-SR04 *Inference Gate* (20–70 cm):** sediakan flag `#define ENABLE_HCSR04_GATE true` untuk uji A/B, plus *fail-safe bypass* `Darurat` jika `conf > 0.92`.
-  - **Jalur `Darurat`:** wajib stabil $\ge 6$ frame berturut-turut & `conf > 0.90` $\rightarrow$ langsung publish MQTT tanpa *Hold-to-Confirm*.
-  - **Jalur Non-Darurat:** stabil $\ge 3$ frame $\rightarrow$ tampil di OLED + *Hold-to-Confirm* **2 detik** (progress bar / hitung mundur) $\rightarrow$ publish MQTT, atau *auto-cancel* jika kembali ke `Netral`.
+  - **HC-SR04 *Inference Gate* (20–70 cm):** sediakan flag `#define ENABLE_HCSR04_GATE true` untuk uji A/B, plus *fail-safe bypass* `Tolong` jika `conf > 0.92`.
+  - **Jalur `Tolong`:** wajib stabil $\ge 6$ frame berturut-turut & `conf > 0.90` $\rightarrow$ langsung publish MQTT tanpa *Hold-to-Confirm*.
+  - **Jalur Non-Darurat (`Toilet`, `Sakit`):** stabil $\ge 3$ frame $\rightarrow$ tampil di OLED + *Hold-to-Confirm* **2 detik** (progress bar / hitung mundur) $\rightarrow$ publish MQTT, atau *auto-cancel* jika kembali ke `Netral`.
   - **Pencahayaan Adaptif:** pembacaan LDR (`GPIO 34`) melewati ambang gelap $\rightarrow$ nyalakan LED redup hangat (`GPIO 32`).
 - [ ] **MQTT Online Dua Arah & Fail-Safe:**
   - Publish `call` & `status` (dengan MQTT **LWT** `online: false`).
@@ -59,18 +59,18 @@
 **Direktori:** `firmware_cam/`, `data/`
 
 - [ ] **Protokol & Pengambilan Dataset Asli (`PRD.md` Bagian 6.1):**
-  - Koordinasikan 6 pose statis yang jelas perbedaannya dari 1 frame diam ($96 \times 96$ px).
+  - Koordinasikan 4 pose statis (`0: Netral`, `1: Tolong`, `2: Toilet`, `3: Sakit`) yang jelas perbedaannya dari 1 frame diam ($96 \times 96$ px).
   - Ambil dataset di atas kasur/matras (jarak kamera 50–80 cm, latar bantal/selimut) dengan **4 subjek** (seluruh anggota tim), 2 posisi (**berbaring** & **setengah duduk**), kondisi **terang & gelap** (dengan LED redup hangat), serta aktivitas normal kasur untuk kelas `Netral` (garuk kepala, betulin selimut, pegang HP).
 - [ ] **Metadata Dataset:**
   - Buat `data/dataset_metadata.csv` ($\ge 150$ baris) dengan kolom: `image_id,timestamp,person_id,posture_bed,distance_cm,ldr_raw,led_assist,label`.
 - [ ] **Training Edge Impulse & Firmware ESP32-CAM (`firmware_cam/`):**
-  - Latih model CNN $96 \times 96$ px (6 kelas) di Edge Impulse.
+  - Latih model CNN $96 \times 96$ px (4 kelas) di Edge Impulse / pipeline `data/model_arch.py`.
   - Export library Arduino & buat firmware ESP32-CAM di `firmware_cam/` yang mengeluarkan `#<LABEL>,<CONFIDENCE>\n` lewat pin `U0T` (100% inferensi lokal, **tanpa** mengirim gambar ke MQTT/cloud).
 - [ ] **Skrip Evaluasi & Pengukuran Metrik #1–#6 (`PRD.md` Bagian 6.2):**
   1. *4-fold Leave-One-Person-Out (LOPO)*: Accuracy, Precision, Recall, F1-score, Confusion Matrix.
   2. Alarm palsu umum per jam (uji 30–60 menit aktivitas biasa di kasur).
-  3. Alarm palsu `Darurat` per jam (terpisah, $\ge 6$ frame & `conf > 0.90`).
-  4. Recall kelas `Darurat` secara terpisah.
+  3. Alarm palsu `Tolong` per jam (terpisah, $\ge 6$ frame & `conf > 0.90`).
+  4. Recall kelas `Tolong` secara terpisah.
   5. Uji A/B HC-SR04 (dengan vs tanpa gate 20–70 cm).
   6. Perbandingan akurasi terang vs gelap tanpa LED vs gelap dengan LED redup hangat + pengukuran latensi.
 
@@ -90,7 +90,7 @@
   - Siapkan dudukan kamera jarak 50–80 cm (simulasi tiang infus/rel kasur) untuk pengambilan dataset dan uji alarm palsu 30–60 menit bersama Umar.
 - [ ] **Validasi Pengguna Nyata (Metrik #7) & Dokumentasi:**
   - Wawancara **1–2 perawat** (kendala interkom suara & alur *nurse station*).
-  - Wawancara **1–2 orang Tuli pengguna BISINDO** (uji keterpahaman 6 kelas + *Hold-to-Confirm*, serta perbandingan jujur **SignCare vs bel 5 tombol bergambar**).
+  - Wawancara **1–2 orang Tuli pengguna BISINDO** (uji keterpahaman 4 kelas + *Hold-to-Confirm*, serta perbandingan jujur **SignCare vs bel 3 tombol bergambar**).
   - Dokumentasikan foto rangkaian, sesi uji coba, dan rekam bahan video demo `.mp4` untuk laporan `.docx`.
 
 ---
@@ -98,7 +98,7 @@
 ## 3. Alur Kerja Paralel (Agar Tidak Saling Tunggu)
 
 1. **Fase 1 — Jalan Paralel:**
-   - **Yuma & Adit:** uji integrasi **Wokwi $\leftrightarrow$ MQTT Online $\leftrightarrow$ Dashboard Streamlit** tanpa menunggu hardware fisik/Edge Impulse (input `#MINUM,0.91` disimulasikan lewat Serial Monitor di Wokwi).
+   - **Yuma & Adit:** uji integrasi **Wokwi $\leftrightarrow$ MQTT Online $\leftrightarrow$ Dashboard Streamlit** tanpa menunggu hardware fisik/Edge Impulse (input `#TOILET,0.91` disimulasikan lewat Serial Monitor di Wokwi).
    - **Umar & Rey:** siapkan rigging kasur, rakit rangkaian fisik di MB102, ambil dataset 4 orang (kalian berempat), dan jadwalkan wawancara perawat + pengguna BISINDO.
 2. **Fase 2 — Integrasi Hardware & Edge AI:**
    - Flash `firmware_cam/` (Umar) ke ESP32-CAM dan `src/` (Adit) ke ESP32 DevKit pada rangkaian fisik (Rey), lalu hubungkan kabel UART `U0T` $\rightarrow$ `GPIO 16`.
@@ -113,6 +113,6 @@
 
 - [ ] ESP32-CAM mengirim `#LABEL,CONF\n` ke `GPIO 16` ESP32 DevKit tanpa *boot-garbage*; tidak ada foto/video dikirim lewat MQTT.
 - [ ] Pembagi tegangan HC-SR04 terpasang aman; OLED menampilkan *Hold-to-Confirm* 2 detik dan `"KONEKSI TERPUTUS — TEKAN BEL RS"` saat Wi-Fi/MQTT diputus.
-- [ ] `Darurat` hanya terpicu pada $\ge 6$ frame berturut-turut (`conf > 0.90`), langsung terkirim tanpa *Hold-to-Confirm*, dan bypass HC-SR04 jika `conf > 0.92`.
+- [ ] `Tolong` hanya terpicu pada $\ge 6$ frame berturut-turut (`conf > 0.90`), langsung terkirim tanpa *Hold-to-Confirm*, dan bypass HC-SR04 jika `conf > 0.92`.
 - [ ] Panggilan muncul *real-time* di Dashboard Streamlit dengan prioritas & alert suara; klik `"Menuju"` menampilkan `"Perawat sedang menuju"` di OLED kasur.
 - [ ] Seluruh **7 metrik evaluasi** terukur lengkap dan wawancara perawat + pengguna Tuli terdokumentasi.

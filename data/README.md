@@ -8,13 +8,11 @@ Acuan: `PRD.md` Bagian 3.1, 4.2, dan 6.
 - **Width Multiplier (`alpha`):**
   - `0.10` *(rekomendasi awal — bobot INT8 sangat kecil, aman di SRAM/PSRAM ESP32-CAM)*
   - `0.25` *(opsi kapasitas lebih tinggi jika akurasi butuh ruang ekstra)*
-- **6 Kelas Resmi:**
-  1. `Netral`
-  2. `Darurat`
-  3. `Nyeri`
-  4. `Minum`
-  5. `Toilet`
-  6. `Panggil_Perawat`
+- **4 Kelas Resmi:**
+  - `0: Netral`
+  - `1: Tolong`
+  - `2: Toilet`
+  - `3: Sakit`
 
 ## Uji Arsitektur Lokal (Tanpa Dataset)
 ```powershell

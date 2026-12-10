@@ -1,6 +1,6 @@
 """Arsitektur Model MobileNetV1 Ringan (96x96) untuk SignCare ESP32-CAM.
 
-Mendukung 6 kelas statis resmi (PRD.md Bagian 3.1):
+Mendukung 4 kelas statis resmi (PRD.md Bagian 3.1):
     0: Netral
     1: Tolong
     2: Toilet
@@ -24,11 +24,9 @@ from typing import Any
 
 SIGNCARE_CLASSES: tuple[str, ...] = (
     "Netral",
-    "Darurat",
-    "Nyeri",
-    "Minum",
+    "Tolong",
     "Toilet",
-    "Panggil_Perawat",
+    "Sakit",
 )
 
 # Konfigurasi standar Depthwise-Separable MobileNetV1: (out_channels, stride)

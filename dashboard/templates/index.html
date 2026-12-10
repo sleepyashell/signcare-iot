@@ -95,7 +95,7 @@
         <span class="pulse-icon">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
         </span>
-        <span><strong>DARURAT:</strong> Segera datangi <strong id="emergencyBedsText"></strong></span>
+        <span><strong>TOLONG (PRIORITAS TINGGI):</strong> Segera datangi <strong id="emergencyBedsText"></strong></span>
       </div>
       <span class="emergency-tag">Prioritas Tinggi</span>
     </div>
@@ -118,7 +118,7 @@
 
         <section class="glass-card kpi-card">
           <div class="kpi-top">
-            <span class="kpi-title">Darurat Aktif</span>
+            <span class="kpi-title">Tolong Aktif</span>
             <span class="status-pill green" id="kpiEmergencyBadge"></span>
           </div>
           <div class="kpi-value-row">
@@ -182,7 +182,7 @@
             <div class="segmented-labels">
               <span id="segLabelBiasa">Biasa 0%</span>
               <span id="segLabelSedang">Sedang 0%</span>
-              <span id="segLabelTinggi">Darurat 0%</span>
+              <span id="segLabelTinggi">Tolong 0%</span>
             </div>
             <div class="segmented-bar" id="segmentedBar">
               <div class="seg-ticks" id="segBiasa" style="width: 60%"></div>
@@ -190,9 +190,9 @@
               <div class="seg-blocks-green" id="segTinggi" style="width: 15%"></div>
             </div>
             <div class="segmented-legend">
-              <span class="legend-item"><span class="leg-swatch blue"></span>Biasa (Minum, Toilet, Panggil)</span>
-              <span class="legend-item"><span class="leg-swatch amber"></span>Sedang (Nyeri)</span>
-              <span class="legend-item"><span class="leg-swatch green"></span>Tinggi (Darurat)</span>
+              <span class="legend-item"><span class="leg-swatch blue"></span>Biasa (Toilet)</span>
+              <span class="legend-item"><span class="leg-swatch amber"></span>Sedang (Sakit)</span>
+              <span class="legend-item"><span class="leg-swatch green"></span>Tinggi (Tolong)</span>
             </div>
           </section>
         </div>
@@ -321,7 +321,7 @@
           </label>
           <label class="grow">
             <span>Tanya Log (opsional)</span>
-            <input type="text" id="llmQuestionInput" placeholder="Contoh: Kasur mana yang paling sering minta minum?" />
+            <input type="text" id="llmQuestionInput" placeholder="Contoh: Kasur mana yang paling sering minta bantuan toilet?" />
           </label>
           <button id="genSummaryBtn" class="pill-btn dark" type="button">Buat Ringkasan</button>
         </div>

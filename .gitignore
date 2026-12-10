@@ -14,3 +14,4 @@ __pycache__/
 venv/
 dashboard/logs/*.db
 dashboard/logs/*.csv
+*.md

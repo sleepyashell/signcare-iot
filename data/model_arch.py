@@ -2,11 +2,9 @@
 
 Mendukung 6 kelas statis resmi (PRD.md Bagian 3.1):
     0: Netral
-    1: Darurat
-    2: Nyeri
-    3: Minum
-    4: Toilet
-    5: Panggil_Perawat
+    1: Tolong
+    2: Toilet
+    3: Sakit
 
 Menyediakan:
 1. Implementasi PyTorch (`MobileNetV1Tiny`) untuk eksperimen lokal & evaluasi 4-fold LOPO.

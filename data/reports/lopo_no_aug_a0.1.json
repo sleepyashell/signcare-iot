@@ -1,0 +1,200 @@
+{
+  "mode": "no_aug",
+  "alpha": 0.1,
+  "epochs": 25,
+  "batch_size": 16,
+  "lr": 0.001,
+  "tolong_weight": 1.0,
+  "seed": 42,
+  "duration_sec": 73.06,
+  "aggregate": {
+    "accuracy": 0.271875,
+    "macro_precision": 0.27516571500621434,
+    "macro_recall": 0.271875,
+    "macro_f1": 0.2662704497627939,
+    "tolong_recall": 0.2875,
+    "netral_to_tolong_count": 23,
+    "netral_total": 80,
+    "netral_to_tolong_rate": 0.2875,
+    "confusion_matrix": [
+      [
+        23,
+        23,
+        26,
+        8
+      ],
+      [
+        21,
+        23,
+        27,
+        9
+      ],
+      [
+        26,
+        12,
+        29,
+        13
+      ],
+      [
+        28,
+        19,
+        21,
+        12
+      ]
+    ]
+  },
+  "folds": [
+    {
+      "accuracy": 0.2625,
+      "macro_precision": 0.2496855775803144,
+      "macro_recall": 0.2625,
+      "macro_f1": 0.25383178912590676,
+      "tolong_recall": 0.4,
+      "netral_to_tolong_count": 7,
+      "netral_total": 20,
+      "netral_to_tolong_rate": 0.35,
+      "confusion_matrix": [
+        [
+          5,
+          7,
+          4,
+          4
+        ],
+        [
+          3,
+          8,
+          8,
+          1
+        ],
+        [
+          7,
+          0,
+          6,
+          7
+        ],
+        [
+          4,
+          10,
+          4,
+          2
+        ]
+      ],
+      "test_person": "P1",
+      "train_loss": 1.2657
+    },
+    {
+      "accuracy": 0.3625,
+      "macro_precision": 0.4044830827067669,
+      "macro_recall": 0.3625,
+      "macro_f1": 0.3592643467643468,
+      "tolong_recall": 0.4,
+      "netral_to_tolong_count": 7,
+      "netral_total": 20,
+      "netral_to_tolong_rate": 0.35,
+      "confusion_matrix": [
+        [
+          6,
+          7,
+          7,
+          0
+        ],
+        [
+          6,
+          8,
+          6,
+          0
+        ],
+        [
+          2,
+          5,
+          10,
+          3
+        ],
+        [
+          5,
+          5,
+          5,
+          5
+        ]
+      ],
+      "test_person": "P2",
+      "train_loss": 1.2829
+    },
+    {
+      "accuracy": 0.2125,
+      "macro_precision": 0.20618386243386244,
+      "macro_recall": 0.21250000000000002,
+      "macro_f1": 0.20658190624459435,
+      "tolong_recall": 0.2,
+      "netral_to_tolong_count": 7,
+      "netral_total": 20,
+      "netral_to_tolong_rate": 0.35,
+      "confusion_matrix": [
+        [
+          2,
+          7,
+          7,
+          4
+        ],
+        [
+          4,
+          4,
+          6,
+          6
+        ],
+        [
+          4,
+          7,
+          7,
+          2
+        ],
+        [
+          6,
+          3,
+          7,
+          4
+        ]
+      ],
+      "test_person": "P3",
+      "train_loss": 1.3132
+    },
+    {
+      "accuracy": 0.25,
+      "macro_precision": 0.30201048951048953,
+      "macro_recall": 0.25,
+      "macro_f1": 0.2218680323299889,
+      "tolong_recall": 0.15,
+      "netral_to_tolong_count": 2,
+      "netral_total": 20,
+      "netral_to_tolong_rate": 0.1,
+      "confusion_matrix": [
+        [
+          10,
+          2,
+          8,
+          0
+        ],
+        [
+          8,
+          3,
+          7,
+          2
+        ],
+        [
+          13,
+          0,
+          6,
+          1
+        ],
+        [
+          13,
+          1,
+          5,
+          1
+        ]
+      ],
+      "test_person": "P4",
+      "train_loss": 1.3449
+    }
+  ]
+}

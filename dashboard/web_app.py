@@ -170,7 +170,7 @@ def api_mode() -> Response:
 def api_simulate_call() -> Response:
     data = request.get_json(silent=True) or {}
     bed_id = str(data.get("bed_id") or "Kasur-3")
-    label = str(data.get("label") or "Minum")
+    label = str(data.get("label") or "Toilet")
     dark_room = bool(data.get("dark_room", False))
     call_id = simulate_call(bed_id, label, dark_room=dark_room)
     return jsonify({"ok": True, "call_id": call_id, "message": f"Panggilan simulasi {label} dari {bed_id} dikirim."})

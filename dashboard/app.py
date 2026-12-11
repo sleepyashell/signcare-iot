@@ -267,7 +267,7 @@ with header_left:
         "MQTT Live (Terhubung)" if mqtt_manager.connected else "MQTT Live (Menunggu Koneksi)"
     )
     st.caption(
-        f"Pelengkap bel pasien bangsal rawat inap untuk pasien Tuli (6 kelas statis Edge AI) • **{mode_badge}**"
+        f"Pelengkap bel pasien bangsal rawat inap untuk pasien Tuli (4 kelas statis Edge AI) • **{mode_badge}**"
     )
 with header_right:
     if st.button("Refresh Data", use_container_width=True):
@@ -296,14 +296,14 @@ def _render_live_monitor() -> None:
     online_beds = sum(1 for b in bed_statuses if b["online"])
     k1, k2, k3, k4 = st.columns(4)
     k1.metric("Panggilan Menunggu", len(active_calls))
-    k2.metric("DARURAT Aktif", darurat_aktif)
+    k2.metric("TOLONG Aktif", darurat_aktif)
     k3.metric("Kasur Online", f"{online_beds} / {len(bed_statuses)}")
     k4.metric("Total Panggilan Shift", len(df_all))
 
     # --- Banner Darurat jika ada ---
     if darurat_aktif > 0:
         urgent_beds = ", ".join(sorted({c["bed_id"] for c in active_calls if c["priority"] == "Tinggi"}))
-        st.error(f"PERHATIAN DARURAT: Segera datangi **{urgent_beds}**!")
+        st.error(f"PERHATIAN TOLONG (PRIORITAS TINGGI): Segera datangi **{urgent_beds}**!")
 
     # --- Tabs Utama ---
     tab_monitor, tab_history, tab_llm = st.tabs(
@@ -473,7 +473,7 @@ def _render_live_monitor() -> None:
         with col_l2:
             question = st.text_input(
                 "Tanya Log Shift (opsional)",
-                placeholder="Contoh: Kasur mana yang paling sering minta minum?",
+                placeholder="Contoh: Kasur mana yang paling sering minta bantuan toilet?",
                 label_visibility="collapsed",
             )
 

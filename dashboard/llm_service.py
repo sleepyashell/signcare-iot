@@ -51,20 +51,16 @@ def build_factual_summary(df: pd.DataFrame) -> str:
             times_by_label[lbl].append(hhmm)
 
         parts: list[str] = []
-        if counts["Minum"]:
-            parts.append(f"minta minum {counts['Minum']}x")
         if counts["Toilet"]:
             parts.append(f"bantuan toilet {counts['Toilet']}x")
-        if counts["Panggil_Perawat"]:
-            parts.append(f"panggil perawat {counts['Panggil_Perawat']}x")
-        if counts["Nyeri"]:
-            jam = ", ".join(times_by_label["Nyeri"])
-            parts.append(f"nyeri {counts['Nyeri']}x (pukul {jam})")
-        if counts["Darurat"]:
-            jam = ", ".join(times_by_label["Darurat"])
-            parts.append(f"DARURAT {counts['Darurat']}x (pukul {jam})")
+        if counts["Sakit"]:
+            jam = ", ".join(times_by_label["Sakit"])
+            parts.append(f"sakit {counts['Sakit']}x (pukul {jam})")
+        if counts["Tolong"]:
+            jam = ", ".join(times_by_label["Tolong"])
+            parts.append(f"TOLONG {counts['Tolong']}x (pukul {jam})")
         else:
-            parts.append("tidak ada darurat")
+            parts.append("tidak ada panggilan tolong/darurat")
 
         lines.append(f"- {bed_id}: {', '.join(parts)}.")
 
@@ -143,7 +139,7 @@ def generate_shift_summary(
     else:
         user_prompt = (
             f"Susun ringkasan serah terima shift perawat yang ringkas dari data log berikut "
-            f"(contoh format: 'Kasur 3: minta minum 4x, nyeri 2x (pukul 01.10 dan 03.40), tidak ada darurat.'):\n\n"
+            f"(contoh format: 'Kasur 3: bantuan toilet 3x, sakit 2x (pukul 01.10 dan 03.40), tidak ada panggilan tolong/darurat.'):\n\n"
             f"{context}"
         )
 

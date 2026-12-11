@@ -26,7 +26,7 @@ def send_telegram_alert(
     confidence = float(call_payload.get("confidence", 0.0))
     display_label = LABEL_DISPLAY.get(label, label)
 
-    prefix = "[DARURAT]" if priority == "Tinggi" else f"[{priority.upper()}]"
+    prefix = "[TOLONG / PRIORITAS TINGGI]" if priority == "Tinggi" else f"[{priority.upper()}]"
     text = (
         f"{prefix} SignCare Nurse Station\n"
         f"Kasur: {bed_id}\n"

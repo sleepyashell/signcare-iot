@@ -26,7 +26,7 @@ Pasien Tuli di bangsal rawat inap tidak dapat menyampaikan kebutuhan spesifik ke
 **SignCare** adalah sistem IoT & Edge AI Vision **pelengkap bel pasien biasa** (*bukan pengganti*) untuk satu pasangan pengguna dan satu lokasi spesifik:
 > **Pasien Tuli di kasur bangsal rawat inap $\leftrightarrow$ Perawat di *nurse station*.**
 
-Pasien cukup mengangkat tangan di udara dalam posisi berbaring atau setengah duduk untuk membentuk salah satu dari **5 pose isyarat statis** dan menahannya selama 2 detik (*Hold-to-Confirm*, kecuali `Darurat` yang langsung terkirim). Perawat menerima panggilan beserta jenis kebutuhan dan prioritasnya di **Dashboard Streamlit (*Nurse Station*)**, lalu dapat mengirim balasan `"Menuju"` kembali ke layar OLED di samping kasur pasien.
+Pasien cukup mengangkat tangan di udara dalam posisi berbaring atau setengah duduk untuk membentuk salah satu dari **3 pose isyarat aktif** (`Tolong`, `Toilet`, `Sakit`; ditambah kelas `Netral` menjadi **4 kelas statis**) dan menahannya selama 2 detik (*Hold-to-Confirm*, kecuali `Tolong` yang langsung terkirim). Perawat menerima panggilan beserta jenis kebutuhan dan prioritasnya di **Dashboard Streamlit (*Nurse Station*)**, lalu dapat mengirim balasan `"Menuju"` kembali ke layar OLED di samping kasur pasien.
 
 ---
 
@@ -36,11 +36,11 @@ AI Assistant dan anggota tim **DILARANG** menambahkan atau mengubah hal-hal beri
 
 | Aturan | Ketentuan Keras |
 | :--- | :--- |
-| **Jumlah Kelas** | **Tepat 6 kelas** (`Netral`, `Darurat`, `Nyeri`, `Minum`, `Toilet`, `Panggil_Perawat`). **Dilarang** membuat klaim "penerjemah penuh BISINDO", "puluhan isyarat", atau menambah kelas `Ya` untuk konfirmasi. |
+| **Jumlah Kelas** | **Tepat 4 kelas** (`0: Netral`, `1: Tolong`, `2: Toilet`, `3: Sakit`). **Dilarang** membuat klaim "penerjemah penuh BISINDO", "puluhan isyarat", atau menambah kelas `Ya` untuk konfirmasi. |
 | **Sisi Kasur Pasien** | **0 tombol fisik & 0 buzzer** di sisi kasur. Konfirmasi menggunakan *Hold-to-Confirm* (menahan pose 2 detik) + *auto-cancel* (menurunkan tangan). Bel RS bawaan tetap menjadi cadangan keselamatan utama. |
 | **Sisi *Nurse Station*** | **Tidak ada board ESP32 kedua dan tidak ada buzzer fisik** di *nurse station*. Sisi perawat sepenuhnya menggunakan **Dashboard Streamlit (+ alert suara browser/laptop & notifikasi Telegram opsional)**. |
 | **Privasi Kamera** | **Dilarang** mengunggah, menyimpan di cloud, atau mengirim foto/video mentah ke broker MQTT. Inferensi CV berjalan 100% lokal di ESP32-CAM (Edge Impulse); hanya label + *confidence* yang dikirim. |
-| **Sensor Gerak** | **Dilarang** menggunakan sensor PIR (karena pasien terbaring diam membuat PIR membaca `LOW`). Gunakan **HC-SR04** sebagai *Inference Gate* (dengan *fail-safe bypass* `Darurat`, dan siap dilepas jika uji A/B tidak efektif). |
+| **Sensor Gerak** | **Dilarang** menggunakan sensor PIR (karena pasien terbaring diam membuat PIR membaca `LOW`). Gunakan **HC-SR04** sebagai *Inference Gate* (dengan *fail-safe bypass* `Tolong`, dan siap dilepas jika uji A/B tidak efektif). |
 | **Batasan LLM** | LLM **hanya** menyusun ringkasan serah terima *shift* dan tanya-jawab log faktual. **Dilarang** menghasilkan diagnosis medis, saran klinis, atau menebak penyebab keluhan. |
 | **Lokasi & Kasus Pakai** | Hanya untuk **kasur bangsal rawat inap**. Di luar ruang lingkup: loket umum, sekolah, transportasi, *Silent SOS* / korban intimidasi, atau klaim "bel bersama higienis/*touchless*". |
 
@@ -48,17 +48,15 @@ AI Assistant dan anggota tim **DILARANG** menambahkan atau mengubah hal-hal beri
 
 ## 3. Spesifikasi Fungsional & Kelas Isyarat
 
-### 3.1 Daftar 6 Kelas Isyarat Statis
+### 3.1 Daftar 4 Kelas Isyarat Statis
 Isyarat dipilih bersama pengguna BISINDO dengan dua syarat wajib: **(1) dapat dikenali dari satu frame diam ($96 \times 96$ px)** dan **(2) bentuk tangan antar-kelas berbeda jelas**. Jika isyarat BISINDO asli berupa gerakan, pose puncaknya diambil sebagai pose statis dan dicatat sebagai keterbatasan sistem.
 
-| Kelas | Prioritas | Aturan Deteksi & Eksekusi |
-| :--- | :---: | :--- |
-| **`Netral`** | — | Posisi diam maupun **aktivitas harian di kasur** (garuk kepala, betulin selimut, pegang HP). Tidak memicu panggilan. |
-| **`Darurat`** | **Tinggi** | **Tanpa *Hold-to-Confirm* (langsung terkirim)**. Wajib stabil **$\ge 6$ frame berturut-turut** dan ***confidence* $> 0.90$**. Memiliki ***fail-safe bypass*** terhadap gate HC-SR04 jika ***confidence* $> 0.92$**. |
-| **`Nyeri`** | **Sedang** | Stabil **$\ge 3$ frame berturut-turut** $\rightarrow$ tampil di OLED $\rightarrow$ *Hold-to-Confirm* **2 detik** $\rightarrow$ kirim ke MQTT. |
-| **`Minum`** | **Biasa** | Stabil **$\ge 3$ frame berturut-turut** $\rightarrow$ tampil di OLED $\rightarrow$ *Hold-to-Confirm* **2 detik** $\rightarrow$ kirim ke MQTT. |
-| **`Toilet`** | **Biasa** | Stabil **$\ge 3$ frame berturut-turut** $\rightarrow$ tampil di OLED $\rightarrow$ *Hold-to-Confirm* **2 detik** $\rightarrow$ kirim ke MQTT. |
-| **`Panggil_Perawat`** | **Biasa** | Stabil **$\ge 3$ frame berturut-turut** $\rightarrow$ tampil di OLED $\rightarrow$ *Hold-to-Confirm* **2 detik** $\rightarrow$ kirim ke MQTT. |
+| ID | Kelas | Prioritas | Aturan Deteksi & Eksekusi |
+| :---: | :--- | :---: | :--- |
+| `0` | **`Netral`** | — | Posisi diam maupun **aktivitas harian di kasur** (garuk kepala, betulin selimut, pegang HP). Tidak memicu panggilan. |
+| `1` | **`Tolong`** | **Tinggi** | **Tanpa *Hold-to-Confirm* (langsung terkirim)**. Wajib stabil **$\ge 6$ frame berturut-turut** dan ***confidence* $> 0.90$**. Memiliki ***fail-safe bypass*** terhadap gate HC-SR04 jika ***confidence* $> 0.92$**. |
+| `2` | **`Toilet`** | **Biasa** | Stabil **$\ge 3$ frame berturut-turut** $\rightarrow$ tampil di OLED $\rightarrow$ *Hold-to-Confirm* **2 detik** $\rightarrow$ kirim ke MQTT. |
+| `3` | **`Sakit`** | **Sedang** | Stabil **$\ge 3$ frame berturut-turut** $\rightarrow$ tampil di OLED $\rightarrow$ *Hold-to-Confirm* **2 detik** $\rightarrow$ kirim ke MQTT. |
 
 ### 3.2 State Machine Interaksi Sisi Kasur (ESP32 DevKit)
 1. **Monitor Koneksi (*Fail-Safe*):** ESP32 DevKit terus memantau koneksi Wi-Fi & broker MQTT Online. Jika terputus, OLED wajib langsung menampilkan:  
@@ -67,12 +65,12 @@ Isyarat dipilih bersama pengguna BISINDO dengan dua syarat wajib: **(1) dapat di
 3. **Gerbang Jarak (HC-SR04 *Inference Gate*):**
    - Zona aktif tangan terangkat: **20–70 cm**.
    - Jika jarak di luar 20–70 cm, prediksi kelas non-darurat diabaikan.
-   - **Aturan *Fail-Safe* `Darurat`:** Jika prediksi adalah `Darurat` dengan *confidence* $> 0.92$, **gate HC-SR04 di-bypass** agar kondisi kritis tetap diproses.
+   - **Aturan *Fail-Safe* `Tolong`:** Jika prediksi adalah `Tolong` dengan *confidence* $> 0.92$, **gate HC-SR04 di-bypass** agar kondisi kritis tetap diproses.
    - *Catatan Implementasi:* Sediakan konstanta/flag konfigurasi (mis. `#define ENABLE_HCSR04_GATE true`) agar pengujian A/B (dengan vs tanpa HC-SR04) dapat dilakukan tanpa merusak kode utama.
 4. **Deteksi Stabilitas & *Hold-to-Confirm*:**
-   - **Jalur `Darurat`:** Jika berturut-turut $\ge 6$ frame berlabel `Darurat` dengan `conf > 0.90` $\rightarrow$ langsung publish ke MQTT + nyalakan LED indikator.
-   - **Jalur Non-Darurat:** Jika berturut-turut $\ge 3$ frame kelas sama $\rightarrow$ masuk fase *Hold-to-Confirm* selama **2000 ms**.
-     - OLED menampilkan nama kelas + *progress bar* / hitung mundur (contoh: `"MINUM — Tahan pose 2 dtk"`).
+   - **Jalur `Tolong`:** Jika berturut-turut $\ge 6$ frame berlabel `Tolong` dengan `conf > 0.90` $\rightarrow$ langsung publish ke MQTT + nyalakan LED indikator.
+   - **Jalur Non-Darurat (`Toilet`, `Sakit`):** Jika berturut-turut $\ge 3$ frame kelas sama $\rightarrow$ masuk fase *Hold-to-Confirm* selama **2000 ms**.
+     - OLED menampilkan nama kelas + *progress bar* / hitung mundur (contoh: `"TOILET — Tahan pose 2 dtk"`).
      - Jika pose tetap stabil selama 2 detik penuh $\rightarrow$ publish event ke MQTT + tampilkan konfirmasi singkat di OLED.
      - Jika tangan diturunkan atau label kembali ke `Netral` sebelum 2 detik $\rightarrow$ ***auto-cancel*** dan kembali ke state Idle.
 5. **Balasan Dua Arah dari Perawat:** Saat menerima pesan balasan MQTT `"Menuju"` dari Dashboard Streamlit, OLED kasur menampilkan:  
@@ -87,8 +85,8 @@ Isyarat dipilih bersama pengguna BISINDO dengan dua syarat wajib: **(1) dapat di
 ```mermaid
 flowchart LR
     subgraph Bedside["Sisi Kasur Pasien (0 Tombol & 0 Buzzer)"]
-        CAM["ESP32-CAM OV2640 (50-80 cm)"] --> EI["Edge Impulse CNN (6 Kelas Statis)"]
-        HCSR["HC-SR04 + Pembagi Tegangan (Gate 20-70 cm, Bypass Darurat >0.92)"] --> DEV["ESP32 DevKit (Node Kasur)"]
+        CAM["ESP32-CAM OV2640 (50-80 cm)"] --> EI["Edge Impulse CNN (4 Kelas Statis)"]
+        HCSR["HC-SR04 + Pembagi Tegangan (Gate 20-70 cm, Bypass Tolong >0.92)"] --> DEV["ESP32 DevKit (Node Kasur)"]
         LDR["Sensor LDR"] --> DEV
         EI -- "UART: #LABEL,CONF\n" --> DEV
         DEV --> OLED["OLED 0.96 I2C (Hold-to-Confirm, Balasan, Alert Putus)"]
@@ -124,10 +122,11 @@ Semua modul perangkat lunak dan firmware wajib mengikuti format kontrak data ber
 Karena pin `U0T` ESP32-CAM mengeluarkan log sistem saat *boot*, setiap baris prediksi **wajib diawali karakter `#`**:
 - **Format:** `#<LABEL>,<CONFIDENCE>\n`
 - **Contoh valid:**
-  - `#MINUM,0.91\n`
-  - `#DARURAT,0.95\n`
+  - `#TOILET,0.91\n`
+  - `#TOLONG,0.95\n`
+  - `#Sakit,0.89\n`
   - `#Netral,0.88\n`
-- **Aturan Parser di ESP32 DevKit:** Abaikan seluruh baris yang tidak diawali `#`; validasi label termasuk dalam 6 kelas resmi; *parse* confidence sebagai `float` (0.00–1.00).
+- **Aturan Parser di ESP32 DevKit:** Abaikan seluruh baris yang tidak diawali `#`; validasi label termasuk dalam 4 kelas resmi (`Netral`, `Tolong`, `Toilet`, `Sakit`); *parse* confidence sebagai `float` (0.00–1.00).
 
 ### 5.2 Protokol MQTT Online (ESP32 DevKit $\leftrightarrow$ Dashboard Streamlit)
 Gunakan satu namespace topik yang konsisten (misal prefix `signcare/bed/<bed_id>/...`):
@@ -138,7 +137,7 @@ Gunakan satu namespace topik yang konsisten (misal prefix `signcare/bed/<bed_id>
      ```json
      {
        "bed_id": "Kasur-3",
-       "label": "Minum",
+       "label": "Toilet",
        "priority": "Biasa",
        "confidence": 0.91,
        "distance_cm": 42.5,
@@ -147,7 +146,7 @@ Gunakan satu namespace topik yang konsisten (misal prefix `signcare/bed/<bed_id>
        "timestamp_ms": 1733326711000
      }
      ```
-   - Nilai `priority` wajib terpetakan: `"Tinggi"` (`Darurat`), `"Sedang"` (`Nyeri`), `"Biasa"` (`Minum`, `Toilet`, `Panggil_Perawat`).
+   - Nilai `priority` wajib terpetakan: `"Tinggi"` (`Tolong`), `"Sedang"` (`Sakit`), `"Biasa"` (`Toilet`).
 
 2. **Telemetri / Heartbeat Status Kasur (Kasur $\rightarrow$ Nurse Station)**
    - **Topik:** `signcare/bed/{bed_id}/status`
@@ -179,7 +178,7 @@ Gunakan satu namespace topik yang konsisten (misal prefix `signcare/bed/<bed_id>
 Untuk memenuhi syarat administratif minimal 150 baris CSV berlabel sekaligus dataset citra Edge Impulse, setiap pengambilan foto harus menghasilkan 1 baris di `dataset_metadata.csv` ($\ge 150$ baris):
 ```csv
 image_id,timestamp,person_id,posture_bed,distance_cm,ldr_raw,led_assist,label
-img_0001.jpg,2026-12-04T20:15:01,P1,berbaring,45.2,2400,0,Minum
+img_0001.jpg,2026-12-04T20:15:01,P1,berbaring,45.2,2400,0,Toilet
 ```
 
 ---
@@ -196,13 +195,13 @@ img_0001.jpg,2026-12-04T20:15:01,P1,berbaring,45.2,2400,0,Minum
 
 ### 6.2 7 Metrik Evaluasi Wajib (Untuk Laporan Stage 3)
 Setiap kode pengujian dan skrip analisis data harus mampu menghasilkan metrik berikut:
-1. **Klasifikasi 4-Fold LOPO (6 Kelas):** *4-fold leave-one-person-out* (4 fold penuh, bukan single split 3:1) untuk **Accuracy, Precision, Recall, F1-score, dan Confusion Matrix**.
-2. **Alarm Palsu Umum per Jam:** Pengujian rekaman **30–60 menit aktivitas biasa di kasur** (`Netral`) untuk kelas non-darurat (termasuk efek penyaringan *Hold-to-Confirm* 2 detik).
-3. **Alarm Palsu `Darurat` per Jam:** Dihitung **terpisah** dengan aturan ketat ($\ge 6$ frame stabil & *confidence* $> 0.90$).
-4. **Recall Kelas `Darurat`:** Dilaporkan terpisah untuk mengukur sensitivitas terhadap kejadian darurat nyata.
-5. **Efektivitas Gate HC-SR04 (Uji A/B):** Perbandingan alarm palsu/jam **dengan HC-SR04 (20–70 cm + bypass `Darurat`)** vs **tanpa HC-SR04**. Jika tidak menurunkan alarm palsu akibat pantulan kasur/selimut, HC-SR04 dilepas pada rancangan final.
+1. **Klasifikasi 4-Fold LOPO (4 Kelas):** *4-fold leave-one-person-out* (4 fold penuh, bukan single split 3:1) untuk **Accuracy, Precision, Recall, F1-score, dan Confusion Matrix**.
+2. **Alarm Palsu Umum per Jam:** Pengujian rekaman **30–60 menit aktivitas biasa di kasur** (`Netral`) untuk kelas non-darurat (`Toilet`, `Sakit`, termasuk efek penyaringan *Hold-to-Confirm* 2 detik).
+3. **Alarm Palsu `Tolong` per Jam:** Dihitung **terpisah** dengan aturan ketat ($\ge 6$ frame stabil & *confidence* $> 0.90$).
+4. **Recall Kelas `Tolong`:** Dilaporkan terpisah untuk mengukur sensitivitas terhadap kejadian darurat nyata.
+5. **Efektivitas Gate HC-SR04 (Uji A/B):** Perbandingan alarm palsu/jam **dengan HC-SR04 (20–70 cm + bypass `Tolong`)** vs **tanpa HC-SR04**. Jika tidak menurunkan alarm palsu akibat pantulan kasur/selimut, HC-SR04 dilepas pada rancangan final.
 6. **Akurasi Terang vs Gelap & Latensi:** Perbandingan akurasi kondisi terang, gelap tanpa LED, gelap dengan LED redup hangat, serta pengukuran latensi dari isyarat hingga tampil di *nurse station*.
-7. **Validasi Pengguna Nyata:** Wawancara **1–2 perawat** (kendala interkom suara & alur *nurse station*) dan **1–2 orang Tuli pengguna BISINDO** (uji keterpahaman 6 kelas + *Hold-to-Confirm*, serta perbandingan jujur **SignCare vs bel 5 tombol bergambar**).
+7. **Validasi Pengguna Nyata:** Wawancara **1–2 perawat** (kendala interkom suara & alur *nurse station*) dan **1–2 orang Tuli pengguna BISINDO** (uji keterpahaman 4 kelas + *Hold-to-Confirm*, serta perbandingan jujur **SignCare vs bel 3 tombol bergambar**).
 
 ---
 
@@ -212,7 +211,7 @@ Setiap kode pengujian dan skrip analisis data harus mampu menghasilkan metrik be
 Dashboard berjalan di laptop/monitor perawat (Python + Streamlit) dan **wajib memiliki fitur**:
 - **Koneksi MQTT Online** untuk menerima panggilan dan status kasur secara *real-time*.
 - **Kartu Kasur *Real-Time*:** Menampilkan nomor kasur, kelas kebutuhan, badge **prioritas (`Tinggi` / `Sedang` / `Biasa`)**, *confidence score*, jarak HC-SR04, dan intensitas LDR.
-- **Alert Suara & Visual Otomatis:** Membunyikan notifikasi audio di dashboard (berbeda atau lebih tegas untuk prioritas `Tinggi`/`Darurat`) tanpa membangunkan bangsal.
+- **Alert Suara & Visual Otomatis:** Membunyikan notifikasi audio di dashboard (berbeda atau lebih tegas untuk prioritas `Tinggi`/`Tolong`) tanpa membangunkan bangsal.
 - **Tombol `"Menuju"`:** Mengirim balasan MQTT ke node kasur agar OLED pasien menampilkan `"Perawat sedang menuju"`.
 - **Notifikasi Telegram (Opsional):** Mengirim pesan prioritas ke bot Telegram perawat yang sedang berkeliling bangsal.
 - **Riwayat & Visualisasi:** Grafik tren panggilan dan tabel log *shift* (disimpan lokal, mis. CSV/SQLite).
@@ -222,7 +221,7 @@ Dashboard berjalan di laptop/monitor perawat (Python + Streamlit) dan **wajib me
 - **Provider:** Google Gemini API (free tier) atau Ollama lokal.
 - **Keamanan:** API key disimpan di `.env` (pastikan `.env` masuk `.gitignore`, jangan pernah di-*commit*).
 - **Peran Tunggal:** Menyusun **ringkasan serah terima *shift*** perawat dan tanya-jawab faktual atas log panggilan.
-  - *Contoh output yang benar:* `"Kasur 3: minta minum 4x, nyeri 2x (pukul 01.10 dan 03.40), tidak ada darurat."`
+  - *Contoh output yang benar:* `"Kasur 3: bantuan toilet 3x, sakit 2x (pukul 01.10 dan 03.40), tidak ada panggilan tolong/darurat."`
 - **Batasan & *Graceful Degradation*:**
   - Semua angka diambil dari data log aktual (bukan halusinasi LLM).
   - Prompt sistem wajib melarang LLM menebak diagnosis atau penyebab klinis.
@@ -249,7 +248,7 @@ signcare-iot/
 | Peran | Fokus Pengerjaan |
 | :--- | :--- |
 | **Hardware (Sisi Kasur)** | Rangkaian ESP32-CAM + ESP32 DevKit di Breadboard MB102, pembagi tegangan HC-SR04 ($1\,\text{k}\Omega$/$2\,\text{k}\Omega$), LDR ke `3.3V`, LED redup hangat, LED indikator, OLED I2C (0 tombol & 0 buzzer di kasur). |
-| **Firmware & IoT** | Protokol UART `#LABEL,CONF`, gate HC-SR04 (20–70 cm + bypass `Darurat`), *Hold-to-Confirm* 2 dtk, aturan $\ge 6$ frame `Darurat`, MQTT Online dua arah, LWT & alert `"KONEKSI TERPUTUS — TEKAN BEL RS"`. |
+| **Firmware & IoT** | Protokol UART `#LABEL,CONF`, gate HC-SR04 (20–70 cm + bypass `Tolong`), *Hold-to-Confirm* 2 dtk, aturan $\ge 6$ frame `Tolong`, MQTT Online dua arah, LWT & alert `"KONEKSI TERPUTUS — TEKAN BEL RS"`. |
 | **Data, ML & Evaluasi** | Pengambilan dataset di kasur (4 orang, berbaring & setengah duduk), `dataset_metadata.csv` ($\ge 150$ baris), training Edge Impulse, 4-fold LOPO, uji alarm palsu 30–60 menit, uji A/B HC-SR04, uji terang/gelap. |
 | **Dashboard, LLM & Dokumentasi** | Dashboard Streamlit + alert suara + tombol `"Menuju"` + Mode Simulasi, Telegram opsional, ringkasan *shift* LLM, validasi ke perawat & pengguna Tuli, laporan `.docx` & video `.mp4`. |
 
@@ -259,7 +258,7 @@ signcare-iot/
 
 Suatu fitur atau integrasi dinyatakan selesai apabila memenuhi seluruh kriteria berikut:
 - [ ] **Hardware & Firmware:** ESP32-CAM mengirim `#LABEL,CONF\n` ke `GPIO 16` ESP32 DevKit tanpa *boot-garbage*; pembagi tegangan HC-SR04 terpasang aman; OLED menampilkan *Hold-to-Confirm* 2 detik dan pesan `"KONEKSI TERPUTUS — TEKAN BEL RS"` saat Wi-Fi/MQTT diputus.
-- [ ] **Keamanan Kelas `Darurat`:** `Darurat` terpicu hanya pada $\ge 6$ frame berturut-turut dengan `conf > 0.90`, langsung terkirim tanpa *Hold-to-Confirm*, dan tetap lolos jika `conf > 0.92` meski jarak di luar 20–70 cm.
+- [ ] **Keamanan Kelas `Tolong`:** `Tolong` terpicu hanya pada $\ge 6$ frame berturut-turut dengan `conf > 0.90`, langsung terkirim tanpa *Hold-to-Confirm*, dan tetap lolos jika `conf > 0.92` meski jarak di luar 20–70 cm.
 - [ ] **Komunikasi Dua Arah:** Panggilan dari kasur muncul *real-time* di Dashboard Streamlit dengan prioritas & suara alert; klik `"Menuju"` memunculkan `"Perawat sedang menuju"` di OLED kasur.
 - [ ] **Privasi & Ketahanan LLM:** Tidak ada gambar dikirim lewat MQTT; Mode Simulasi dan seluruh sistem tetap berfungsi normal meskipun LLM offline atau API key tidak diset.
-- [ ] **Validasi & Evaluasi:** Seluruh **7 metrik evaluasi** terukur lengkap dan wawancara pengguna Tuli (termasuk perbandingan SignCare vs bel 5 tombol bergambar) serta perawat terdokumentasi.
+- [ ] **Validasi & Evaluasi:** Seluruh **7 metrik evaluasi** terukur lengkap dan wawancara pengguna Tuli (termasuk perbandingan SignCare vs bel 3 tombol bergambar) serta perawat terdokumentasi.

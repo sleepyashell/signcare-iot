@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SignCare — Nurse Station</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="shell">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M12 4v16M4 12h16" />
+          </svg>
+        </div>
+        <span class="brand-name">SignCare</span>
+        <span class="brand-tag">Nurse Station</span>
+      </div>
+
+      <nav class="nav-pills" role="tablist" aria-label="Menu Dashboard">
+        <button class="nav-pill active" data-tab="dashboard" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span>Monitor</span>
+        </button>
+        <button class="nav-pill" data-tab="history" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 3 5-6"/></svg>
+          <span>Riwayat</span>
+        </button>
+        <button class="nav-pill" data-tab="llm" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 4.7L19 9.5l-4.2 3.1L16 18l-4-2.7L8 18l1.2-5.4L5 9.5l5.1-1.8z"/></svg>
+          <span>Ringkasan Shift</span>
+        </button>
+        <button class="nav-pill" data-tab="settings" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1"/></svg>
+          <span>MQTT</span>
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button id="audioToggleBtn" class="pill-btn subtle" type="button">
+          <span class="pill-icon green" id="audioIcon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+          </span>
+          <span id="audioLabel">Suara Aktif</span>
+        </button>
+        <button id="modeToggleBtn" class="pill-btn" type="button">
+          <span class="pill-icon blue" id="modeIcon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9z"/></svg>
+          </span>
+          <span id="modeBtnText">Simulasi</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Header Halaman -->
+    <section class="page-head">
+      <div class="page-title-group">
+        <h1>Monitor Bangsal</h1>
+        <div class="mode-subrow">
+          <span class="mode-chip" id="modeChipText">Mode Simulasi</span>
+          <span class="muted" id="modeSubtext">Pengujian lokal tanpa perangkat ESP32</span>
+        </div>
+      </div>
+      <div class="head-actions">
+        <button id="testSoundBtn" class="pill-btn subtle small" type="button">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <span>Tes Suara</span>
+        </button>
+        <button id="seedDemoBtn" class="pill-btn subtle small" type="button">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 5v14M5 12h14"/></svg>
+          <span>Isi Data Demo</span>
+        </button>
+        <button id="refreshBtn" class="pill-btn subtle small" type="button">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+          <span>Refresh</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Banner Darurat -->
+    <div id="emergencyBanner" class="emergency-banner hidden" role="alert">
+      <div class="emergency-left">
+        <span class="pulse-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </span>
+        <span><strong>TOLONG (PRIORITAS TINGGI):</strong> Segera datangi <strong id="emergencyBedsText"></strong></span>
+      </div>
+      <span class="emergency-tag">Prioritas Tinggi</span>
+    </div>
+
+    <!-- TAB 1: MONITOR -->
+    <main id="tab-dashboard" class="tab-panel active">
+      <!-- 4 KPI Cards dengan Micro Charts ala Referensi -->
+      <div class="kpi-row">
+        <section class="glass-card kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-title">Panggilan Menunggu</span>
+            <span class="status-pill green" id="kpiActiveBadge"></span>
+          </div>
+          <div class="kpi-value-row">
+            <span class="kpi-value" id="kpiActive">0</span>
+          </div>
+          <span class="kpi-sub">Belum direspons perawat</span>
+          <div class="micro-bars" id="microBarsActive"></div>
+        </section>
+
+        <section class="glass-card kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-title">Tolong Aktif</span>
+            <span class="status-pill green" id="kpiEmergencyBadge"></span>
+          </div>
+          <div class="kpi-value-row">
+            <span class="kpi-value" id="kpiEmergency">0</span>
+          </div>
+          <span class="kpi-sub">Langsung terkirim (&ge;6 frame)</span>
+          <div class="micro-wave" id="microWaveEmergency"></div>
+        </section>
+
+        <section class="glass-card kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-title">Kasur Online</span>
+            <span class="status-pill green" id="kpiOnlineBadge"></span>
+          </div>
+          <div class="kpi-value-row">
+            <span class="kpi-value" id="kpiOnline">0/0</span>
+          </div>
+          <span class="kpi-sub">Status node kasur</span>
+          <div class="micro-bars" id="microBarsBeds"></div>
+        </section>
+
+        <section class="glass-card kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-title">Total Shift</span>
+            <span class="status-pill neutral" id="avgConfidenceBadge"></span>
+          </div>
+          <div class="kpi-value-row">
+            <span class="kpi-value" id="kpiTotalShift">0</span>
+          </div>
+          <span class="kpi-sub">Panggilan tercatat</span>
+          <div class="micro-wave" id="microWaveShift"></div>
+        </section>
+      </div>
+
+      <!-- Konten Utama 2 Kolom -->
+      <div class="bento-bottom">
+        <div class="left-stack">
+          <!-- Antrean Panggilan Pasien -->
+          <section class="glass-card">
+            <div class="card-head-inline">
+              <div class="card-head-text">
+                <h2>Antrean Panggilan</h2>
+                <p class="muted">Klik <strong>Menuju</strong> untuk mengirim balasan ke OLED kasur</p>
+              </div>
+            </div>
+            <div id="activeCallsList" class="calls-list">
+              <div class="empty-state">Tidak ada panggilan menunggu.</div>
+            </div>
+          </section>
+
+          <!-- Distribusi Prioritas Shift (Grafik Segmented ala Referensi) -->
+          <section class="glass-card">
+            <div class="card-head-inline">
+              <div class="card-head-text">
+                <h2>Distribusi Prioritas Shift</h2>
+                <p class="muted">Proporsi panggilan berdasarkan tingkat prioritas</p>
+              </div>
+              <span class="status-pill neutral" id="distTotalLabel">0 panggilan</span>
+            </div>
+
+            <div class="segmented-labels">
+              <span id="segLabelBiasa">Biasa 0%</span>
+              <span id="segLabelSedang">Sedang 0%</span>
+              <span id="segLabelTinggi">Tolong 0%</span>
+            </div>
+            <div class="segmented-bar" id="segmentedBar">
+              <div class="seg-ticks" id="segBiasa" style="width: 60%"></div>
+              <div class="seg-solid-amber" id="segSedang" style="width: 25%"></div>
+              <div class="seg-blocks-green" id="segTinggi" style="width: 15%"></div>
+            </div>
+            <div class="segmented-legend">
+              <span class="legend-item"><span class="leg-swatch blue"></span>Biasa (Toilet)</span>
+              <span class="legend-item"><span class="leg-swatch amber"></span>Sedang (Sakit)</span>
+              <span class="legend-item"><span class="leg-swatch green"></span>Tinggi (Tolong)</span>
+            </div>
+          </section>
+        </div>
+
+        <!-- Kolom Kanan: Status Kasur + OLED + Simulator -->
+        <div class="right-stack">
+          <section class="glass-card">
+            <div class="card-head-inline">
+              <h2 class="icon-heading">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                <span>Status Kasur</span>
+              </h2>
+              <span class="muted small-txt" id="liveCountLabel">0 kasur</span>
+            </div>
+
+            <div id="oledPreviewBox" class="oled-box hidden">
+              <span class="oled-caption">OLED Kasur Terakhir</span>
+              <pre id="oledPreviewText"></pre>
+            </div>
+
+            <div id="bedStatusList" class="bed-list">
+              <div class="empty-state small">Belum ada status kasur.</div>
+            </div>
+          </section>
+
+          <section class="glass-card" id="quickSimPanel">
+            <div class="card-head-inline">
+              <div class="card-head-text">
+                <h2>Simulator Kasur</h2>
+                <p class="muted">Uji panggilan tanpa hardware ESP32</p>
+              </div>
+            </div>
+            <div class="form-grid">
+              <label>
+                <span>Kasur</span>
+                <select id="simBedSelect"></select>
+              </label>
+              <label>
+                <span>Isyarat</span>
+                <select id="simLabelSelect"></select>
+              </label>
+            </div>
+            <label class="checkbox-row">
+              <input type="checkbox" id="simDarkCheck" />
+              <span>Ruang gelap (LED hangat ON)</span>
+            </label>
+            <button id="sendSimCallBtn" class="pill-btn dark full" type="button">Kirim Panggilan</button>
+            <div class="btn-row two-col">
+              <button id="setOnlineBtn" class="pill-btn subtle full" type="button">Set Online</button>
+              <button id="setOfflineBtn" class="pill-btn subtle full" type="button">Putuskan</button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <!-- TAB 2: RIWAYAT -->
+    <main id="tab-history" class="tab-panel">
+      <div class="history-grid">
+        <section class="glass-card">
+          <div class="card-head-inline">
+            <h2>Panggilan per Isyarat</h2>
+          </div>
+          <div id="chartByLabel" class="bar-chart-list"></div>
+        </section>
+
+        <section class="glass-card">
+          <div class="card-head-inline">
+            <h2>Panggilan per Kasur</h2>
+          </div>
+          <div id="chartByBed" class="bar-chart-list"></div>
+        </section>
+      </div>
+
+      <section class="glass-card">
+        <div class="card-head-inline">
+          <div class="card-head-text">
+            <h2>Log Shift</h2>
+            <p class="muted">Rekaman panggilan tersimpan lokal di SQLite</p>
+          </div>
+          <div class="btn-row">
+            <a href="/api/export.csv" class="pill-btn primary-soft small">Unduh CSV</a>
+            <button id="resetLogBtn" class="pill-btn subtle small" type="button">Reset Log</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="log-table">
+            <thead>
+              <tr>
+                <th>Waktu</th>
+                <th>Kasur</th>
+                <th>Isyarat</th>
+                <th>Prioritas</th>
+                <th>Conf</th>
+                <th>Jarak</th>
+                <th>LDR</th>
+                <th>LED</th>
+                <th>Status</th>
+                <th>Sumber</th>
+              </tr>
+            </thead>
+            <tbody id="historyTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- TAB 3: RINGKASAN SHIFT -->
+    <main id="tab-llm" class="tab-panel">
+      <section class="glass-card">
+        <div class="card-head-inline">
+          <div class="card-head-text">
+            <h2>Ringkasan Serah Terima Shift</h2>
+            <p class="muted">Ringkasan faktual berdasarkan log panggilan shift (non-klinis)</p>
+          </div>
+        </div>
+
+        <div class="llm-controls">
+          <label>
+            <span>Provider</span>
+            <select id="llmProviderSelect">
+              <option value="none">Faktual Lokal (Offline)</option>
+              <option value="gemini">Google Gemini</option>
+              <option value="ollama">Ollama Lokal</option>
+            </select>
+          </label>
+          <label class="grow">
+            <span>Tanya Log (opsional)</span>
+            <input type="text" id="llmQuestionInput" placeholder="Contoh: Kasur mana yang paling sering minta bantuan toilet?" />
+          </label>
+          <button id="genSummaryBtn" class="pill-btn dark" type="button">Buat Ringkasan</button>
+        </div>
+
+        <div id="llmOutputBox" class="llm-output">
+          <span class="muted">Klik <strong>Buat Ringkasan</strong> untuk menampilkan laporan shift.</span>
+        </div>
+      </section>
+    </main>
+
+    <!-- TAB 4: MQTT -->
+    <main id="tab-settings" class="tab-panel">
+      <section class="glass-card">
+        <div class="card-head-inline">
+          <div class="card-head-text">
+            <h2>Koneksi MQTT Online</h2>
+            <p class="muted">Konfigurasi broker untuk komunikasi dua arah dengan ESP32 DevKit</p>
+          </div>
+          <span class="status-pill amber" id="mqttStatusBadge">Terputus</span>
+        </div>
+
+        <div class="form-grid three-col">
+          <label>
+            <span>Broker</span>
+            <input type="text" id="mqttBrokerInput" />
+          </label>
+          <label>
+            <span>Port</span>
+            <input type="number" id="mqttPortInput" min="1" max="65535" />
+          </label>
+          <label>
+            <span>Prefix Topik</span>
+            <input type="text" id="mqttPrefixInput" />
+          </label>
+        </div>
+
+        <div class="btn-row">
+          <button id="mqttConnectBtn" class="pill-btn dark" type="button">Hubungkan</button>
+          <button id="mqttDisconnectBtn" class="pill-btn subtle" type="button">Putuskan</button>
+        </div>
+        <p id="mqttInfoText" class="muted small-txt" style="margin-top:12px;"></p>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

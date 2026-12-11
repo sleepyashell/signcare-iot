@@ -19,7 +19,7 @@ def simulate_call(
     dark_room: bool = False,
 ) -> dict[str, Any]:
     """Bangkitkan payload panggilan realistis sesuai kontrak JSON PRD Section 5.2."""
-    if label == "Darurat":
+    if label == "Tolong":
         confidence = round(random.uniform(0.92, 0.99), 2)
     else:
         confidence = round(random.uniform(0.84, 0.97), 2)
@@ -60,6 +60,6 @@ def seed_demo_shift() -> None:
     for bed in DEFAULT_BEDS:
         simulate_bed_status(bed, online=True, dark_room=False)
 
-    simulate_call("Kasur-3", "Minum", dark_room=False)
-    simulate_call("Kasur-3", "Nyeri", dark_room=True)
+    simulate_call("Kasur-3", "Toilet", dark_room=False)
+    simulate_call("Kasur-3", "Sakit", dark_room=True)
     simulate_call("Kasur-1", "Toilet", dark_room=False)

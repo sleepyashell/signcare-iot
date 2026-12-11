@@ -5,7 +5,7 @@ Aplikasi dashboard sisi perawat (*Nurse Station*) sesuai `PRD.md` Section 5.2 & 
 ## Fitur Utama
 - **Mode Simulasi (*Offline/Standalone Mode*):** Uji seluruh alur UI, alert suara browser, balasan `"Menuju"`, status kasur putus, log CSV/SQLite, dan ringkasan *shift* tanpa hardware ESP32 atau broker MQTT.
 - **Mode MQTT Live:** Menerima panggilan (`signcare/bed/{bed_id}/call`), status/LWT (`signcare/bed/{bed_id}/status`), dan mengirim balasan `"Menuju"` (`signcare/bed/{bed_id}/ack`).
-- **Alert Suara & Visual:** Pola bunyi berbeda untuk prioritas `Tinggi` (`Darurat`), `Sedang` (`Nyeri`), dan `Biasa` lewat Web Audio API.
+- **Alert Suara & Visual:** Pola bunyi berbeda untuk prioritas `Tinggi` (`Tolong`), `Sedang` (`Sakit`), dan `Biasa` (`Toilet`) lewat Web Audio API.
 - **Ringkasan Shift LLM (*Graceful Degradation*):** Mendukung Google Gemini API, Ollama lokal, serta fallback faktual lokal 100% offline tanpa diagnosis medis.
 - **Notifikasi Telegram (Opsional):** Aktifkan lewat `.env`.
 

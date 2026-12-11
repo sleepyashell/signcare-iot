@@ -15,7 +15,7 @@ Contoh:
 
     # rekam satu pose saja
     python data/tools/capture.py shoot --person P1 --posture berbaring \
-        --lighting terang --distance 60 --label Minum --count 10
+        --lighting terang --distance 60 --label Toilet --count 10
 
     # lihat sebaran dataset (per kelas / subjek / posisi / cahaya)
     python data/tools/capture.py summary
@@ -47,22 +47,20 @@ DATA_DIR = Path(__file__).resolve().parent.parent
 IMG_DIR = DATA_DIR / "images"
 CSV_PATH = DATA_DIR / "dataset_metadata.csv"
 
-LABELS = ["Netral", "Darurat", "Nyeri", "Minum", "Toilet", "Panggil_Perawat"]
+LABELS = ["Netral", "Tolong", "Toilet", "Sakit"]
 PERSONS = ["P1", "P2", "P3", "P4"]
 POSTURES = ["berbaring", "setengah_duduk"]
 LIGHTINGS = ["terang", "gelap", "gelap_led"]
 
-# Panduan singkat pose v1 (lengkapnya di data/README.md)
+# Panduan singkat pose v2 (lengkapnya di data/README.md). Belum divalidasi BISINDO.
 POSE_GUIDE = {
     "Netral": "TIDAK berisyarat. Ganti-ganti: tangan di selimut, garuk kepala, pegang HP, "
               "betulin selimut, usap wajah",
-    "Darurat": "Dua lengan MENYILANG (X) di depan dada, kedua tangan mengepal",
-    "Nyeri": "Kedua TELUNJUK saling menunjuk di depan dada (tidak bersilang)",
-    "Minum": "Satu tangan bentuk 'C' (pegang gelas) di depan MULUT",
+    "Tolong": "Dua lengan MENYILANG (X) di depan dada, kedua tangan mengepal",
     "Toilet": "Kepalan satu tangan, KELINGKING diangkat, di depan dada",
-    "Panggil_Perawat": "Telapak TERBUKA diangkat TINGGI di atas bahu/kepala",
+    "Sakit": "Kedua TELUNJUK saling menunjuk di depan dada (tidak bersilang)",
 }
-ONE_HAND = {"Minum", "Toilet", "Panggil_Perawat"}
+ONE_HAND = {"Tolong", "Toilet", "Sakit"}
 
 # Kolom PRD 5.3, ditambah `lighting` supaya metrik #6 (terang vs gelap vs gelap+LED)
 # bisa dihitung walau ldr_raw kosong (ESP32-CAM tidak punya pin ADC1 bebas untuk LDR).
@@ -380,9 +378,10 @@ def main() -> int:
 
     se = sub.add_parser("session", parents=[common],
                         help="rekam semua pose berurutan untuk satu kondisi")
-    se.add_argument("--count", type=int, default=15, help="foto per pose")
-    se.add_argument("--netral-count", type=int, default=30,
-                    help="foto untuk Netral (paling beragam, default 2x)")
+    se.add_argument("--count", type=int, default=10,
+                    help="foto per kelas (pose satu tangan dibagi kanan/kiri)")
+    se.add_argument("--netral-count", type=int, default=10,
+                    help="foto untuk Netral")
     se.add_argument("--labels", nargs="+", choices=LABELS,
                     help="hanya pose tertentu (default semua 6)")
     se.add_argument("--auto", action="store_true",

@@ -11,8 +11,7 @@
 #define RX2_PIN 16
 #define TX2_PIN 17  // tidak dipakai, tapi Serial2 butuh pin TX
 
-static const char *LABELS[] = {"Netral", "Darurat", "Nyeri", "Minum", "Toilet",
-                               "Panggil_Perawat"};
+static const char *LABELS[] = {"Netral", "Tolong", "Toilet", "Sakit"};
 
 static uint32_t okCount = 0, badCount = 0;
 

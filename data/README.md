@@ -21,7 +21,7 @@ plus LDR sudah terpasang, isi `ldr_raw` lewat `--ldr`.
 2. Sambungkan laptop ke Wi-Fi **`SignCare-CAM`** (password `signcare123`).
 3. Buka `http://192.168.4.1` di browser untuk mengatur posisi kamera. Tangan harus
    masuk ke kotak hijau.
-4. Jalankan dari folder `signcare-iot/`. Perintah `session` merekam **semua 6 pose
+4. Jalankan dari folder `signcare-iot/`. Perintah `session` merekam **semua 4 pose
    berurutan** untuk satu kondisi, lengkap dengan panduan pose dan bunyi beep. Pose satu
    tangan otomatis dibagi dua: tangan kanan lalu tangan kiri.
 
@@ -33,8 +33,9 @@ python data/tools/capture.py session --person P1 --posture berbaring --lighting 
      (foto barusan dihapus), `s` = lewati, `q` = keluar.
    - `--auto`: jalan sendiri tanpa Enter, ada jeda 8 detik (`--rest`) untuk ganti pose.
      Cocok kalau merekam sendirian.
-   - Default 15 foto per pose dan 30 foto untuk Netral (`--count`, `--netral-count`).
-   - Hanya pose tertentu: `--labels Minum Toilet`. Satu pose saja: perintah `shoot --label ...`.
+   - Default **10 foto per kelas, termasuk Netral**, jadi **40 foto per sesi**. `Toilet`
+     dibagi 5 tangan kanan + 5 tangan kiri. Ubah lewat `--count` dan `--netral-count`.
+   - Hanya pose tertentu: `--labels Tolong Sakit`. Satu pose saja: perintah `shoot --label ...`.
 
 5. Cek kombinasi yang masih kosong:
 
@@ -60,39 +61,43 @@ python data/tools/capture.py summary
 
 ### Target jumlah
 
-4 subjek × 2 posisi × 3 cahaya × 6 kelas = **144 kombinasi**. Jika tiap kombinasi
-direkam **6–10 foto**, hasilnya sekitar 860–1440 foto, jauh di atas syarat 150 baris.
-Untuk `Netral`, rekam dua kali lipat karena variasinya paling banyak.
+Satu sesi = 4 kelas × 10 foto = **40 foto** (sekitar 2–3 menit dengan `--auto`).
 
-Satu sesi `--count 10` makan waktu kira-kira 10 detik, jadi satu subjek selesai dalam
-sekitar 30–45 menit.
+- **Minimal:** 1 sesi per subjek → 4 × 40 = **160 foto**, sudah di atas syarat 150 baris.
+- **Disarankan:** 6 sesi per subjek (2 posisi × 3 cahaya) → 4 × 6 × 40 = **960 foto**.
+  Model jauh lebih tahan perubahan posisi dan cahaya kalau datanya bervariasi.
 
-## Pose v1 (ditentukan tim)
+## Pose v2 (ditentukan tim, 4 kelas)
 
-Status: **versi 1, ditentukan tim untuk rekam dataset dulu.** Validasi ke pengguna Tuli
-BISINDO menyusul lewat wawancara Rey (metrik #7). Kalau ada pose yang diganti, rekam
-ulang **hanya kelas itu**. Pose ini **bukan** klaim isyarat BISINDO resmi, dan laporan
-wajib menyebutnya sebagai keterbatasan.
+Kelas disepakati tim: **`Netral`, `Tolong`, `Toilet`, `Sakit`**. Ini menggantikan 6 kelas
+di PRD 3.1 (`Darurat`, `Nyeri`, `Minum`, `Panggil_Perawat` dihapus atau digabung), jadi
+PRD, firmware DevKit, dan dashboard perlu ikut diubah.
+
+Status: **bentuk pose belum divalidasi ke pengguna Tuli / BISINDO.** Validasi menyusul
+lewat wawancara Rey (metrik #7). Kalau ada pose yang diganti, rekam ulang **hanya kelas
+itu**. Laporan wajib menyebut ini sebagai keterbatasan.
 
 Syarat PRD: bisa dikenali dari **1 frame diam 96x96 px**, dan **bentuk antarkelas
 berbeda jelas**. Di 96x96 dari jarak 50–80 cm, detail jari hampir hilang. Karena itu
-tiap pose dibedakan dari **siluet besar**: jumlah tangan, tinggi tangan (perut, dada,
-mulut, atas kepala), dan tangan terbuka atau mengepal.
+tiap pose dibedakan dari **siluet besar**: jumlah tangan, tinggi tangan, dan tangan
+bersilang atau tidak.
 
 | Kelas | Cara melakukan | Ciri utama di kamera | Hindari |
 | :--- | :--- | :--- | :--- |
-| `Darurat` | **Dua lengan menyilang membentuk X** di depan dada, kedua tangan mengepal | Dua tangan, bersilang, di dada | Silangan terlalu rendah (di perut), nanti mirip tangan terlipat santai |
-| `Nyeri` | **Kedua telunjuk saling menunjuk** (ujung hampir bersentuhan) di depan dada, jari lain mengepal | Dua tangan, **tidak** bersilang, ada celah di tengah | Kedua tangan saling menempel atau bertumpuk |
-| `Minum` | **Satu tangan bentuk "C"** seperti memegang gelas, ditahan **di depan mulut** | Satu tangan setinggi mulut | Menutupi mulut atau wajah sepenuhnya |
-| `Toilet` | **Kepalan satu tangan dengan kelingking diangkat** (gestur "mau pipis" yang umum di Indonesia), di depan dada | Satu tangan setinggi dada, mengepal, ada satu jari tegak | Mengangkat telunjuk, karena mirip `Nyeri` |
-| `Panggil_Perawat` | **Telapak terbuka diangkat tinggi** di atas bahu/kepala, seperti angkat tangan di kelas | Satu tangan, posisi paling tinggi, jari terbuka | Tangan hanya setinggi wajah, nanti mirip `Minum` |
-| `Netral` | Tidak berisyarat: tangan di atas selimut, garuk kepala, betulin selimut, pegang HP, usap wajah, ganti posisi tidur | Apa saja selain 5 pose di atas | Diam saja di satu posisi. Netral harus **paling beragam** |
+| `Tolong` | **Dua lengan menyilang membentuk X** di depan dada, kedua tangan mengepal | Dua tangan, bersilang, di dada | Silangan terlalu rendah (di perut), nanti mirip tangan terlipat santai |
+| `Sakit` | **Kedua telunjuk saling menunjuk** (ujung hampir bersentuhan) di depan dada, jari lain mengepal | Dua tangan, **tidak** bersilang, ada celah di tengah | Kedua tangan saling menempel atau bertumpuk |
+| `Toilet` | **Kepalan satu tangan dengan kelingking diangkat** (gestur "mau pipis" yang umum di Indonesia), di depan dada | Satu tangan setinggi dada, mengepal, ada satu jari tegak | Mengangkat telunjuk, karena mirip `Sakit` |
+| `Netral` | Tidak berisyarat: tangan di atas selimut, garuk kepala, betulin selimut, pegang HP, usap wajah, ganti posisi tidur, tangan terlipat santai di perut | Apa saja selain 3 pose di atas | Diam saja di satu posisi. Netral harus **paling beragam** |
+
+`Tolong` adalah kelas prioritas tertinggi (pengganti `Darurat`), jadi aturan
+*Hold-to-Confirm* yang lebih ketat untuk Darurat berlaku untuk `Tolong`.
 
 ### Aturan saat merekam
 
 - Tahan pose dengan **jelas dan mantap**, karena di demo pasien harus menahannya 2 detik
   (*Hold-to-Confirm*).
-- Untuk pose satu tangan, rekam **separuh dengan tangan kanan dan separuh dengan tangan kiri**.
+- Untuk `Toilet` (satu tangan), rekam **separuh dengan tangan kanan dan separuh dengan
+  tangan kiri**.
 - Di antara foto dalam satu sesi, **geser sedikit** posisi, sudut, dan jarak. Jangan kaku
   di satu titik.
 - Tangan harus selalu masuk **kotak hijau** di preview.
@@ -101,13 +106,14 @@ mulut, atas kepala), dan tangan terbuka atau mengepal.
 
 ### Pasangan yang paling rawan tertukar
 
-1. `Toilet` dan `Minum`: sama-sama satu tangan di dekat wajah/dada. Bedanya di tinggi
-   tangan (mulut vs dada) dan bentuknya (C vs kepalan + kelingking).
-2. `Nyeri` dan `Darurat`: sama-sama dua tangan di dada. Bedanya bersilang atau tidak.
-3. `Panggil_Perawat` dan `Netral` (garuk kepala): tangan sama-sama di atas. Bedanya
-   telapak terbuka menghadap kamera vs tangan menyentuh kepala.
+1. `Sakit` dan `Tolong`: sama-sama dua tangan di dada. Bedanya bersilang atau tidak.
+2. `Tolong` dan `Netral` (tangan terlipat santai): bedanya silangan X tinggi di dada
+   dengan kepalan, vs lengan terlipat rendah di perut. Rekam Netral "tangan terlipat"
+   dengan sengaja supaya model belajar bedanya.
+3. `Toilet` dan `Sakit`: sama-sama jari tegak di dada. Bedanya satu tangan vs dua tangan,
+   dan kelingking vs telunjuk.
 
-**Uji kecil dulu sebelum rekam semua orang:** rekam 1 subjek, 6 kelas, kondisi terang,
-sekitar 15–20 foto per kelas. Latih model di Edge Impulse, lalu lihat confusion matrix.
+**Uji kecil dulu sebelum rekam semua orang:** rekam 1 subjek, 4 kelas, kondisi terang,
+10 foto per kelas (1 sesi). Latih model di Edge Impulse, lalu lihat confusion matrix.
 Kalau ada pasangan di atas yang saling tertukar lebih dari ~20%, ubah bentuk salah satu
 pose dulu.

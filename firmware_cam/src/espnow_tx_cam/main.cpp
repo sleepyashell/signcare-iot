@@ -95,10 +95,8 @@ struct Step {
   float baseConf;
 };
 static const Step SCRIPT[] = {
-    {"Netral", 15, 0.85f}, {"Minum", 14, 0.91f},  {"Netral", 10, 0.86f},
-    {"Darurat", 10, 0.95f}, {"Netral", 10, 0.84f}, {"Toilet", 14, 0.90f},
-    {"Netral", 10, 0.87f}, {"Nyeri", 14, 0.89f},  {"Netral", 10, 0.85f},
-    {"Panggil_Perawat", 14, 0.92f},
+    {"Netral", 15, 0.85f}, {"Toilet", 14, 0.90f}, {"Netral", 10, 0.86f},
+    {"Tolong", 10, 0.95f}, {"Netral", 10, 0.84f}, {"Sakit", 14, 0.89f},
 };
 static const int SCRIPT_LEN = sizeof(SCRIPT) / sizeof(SCRIPT[0]);
 

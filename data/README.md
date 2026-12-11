@@ -69,56 +69,60 @@ Satu sesi = 4 kelas × 10 foto = **40 foto** (sekitar 2–3 menit dengan `--auto
 - **Disarankan:** 6 sesi per subjek (2 posisi × 3 cahaya) → 4 × 6 × 40 = **960 foto**.
   Model jauh lebih tahan perubahan posisi dan cahaya kalau datanya bervariasi.
 
-### Pose v2 (ditentukan tim, 4 kelas)
+### Pose v3 (kesepakatan tim 2026-12-11, 4 kelas)
 
-Kelas disepakati tim: **`Netral`, `Tolong`, `Toilet`, `Sakit`**. Ini menggantikan 6 kelas
-di PRD 3.1 (`Darurat`, `Nyeri`, `Minum`, `Panggil_Perawat` dihapus atau digabung), jadi
-PRD, firmware DevKit, dan dashboard perlu ikut diubah.
+Kelas: **`Netral`, `Tolong`, `Toilet`, `Sakit`** (menggantikan 6 kelas di PRD 3.1).
+Dataset v1 (pose belum seragam, kamera berbeda tiap orang) dipindah ke
+`data/pilot/2026-12-11_v1/` dengan awalan `v1_`. Hasil LOPO v1 hanya ±40–47% karena
+bentuk pose dan sudut kamera berbeda antar orang, jadi **v3 wajib seragam untuk semua
+subjek**.
 
 Status: **bentuk pose belum divalidasi ke pengguna Tuli / BISINDO.** Validasi menyusul
-lewat wawancara Rey (metrik #7). Kalau ada pose yang diganti, rekam ulang **hanya kelas
-itu**. Laporan wajib menyebut ini sebagai keterbatasan.
+lewat wawancara Rey (metrik #7). Laporan wajib menyebut ini sebagai keterbatasan.
 
-Syarat PRD: bisa dikenali dari **1 frame diam 96x96 px**, dan **bentuk antarkelas
-berbeda jelas**. Di 96x96 dari jarak 50–80 cm, detail jari hampir hilang. Karena itu
-tiap pose dibedakan dari **siluet besar**: jumlah tangan, tinggi tangan, dan tangan
-bersilang atau tidak.
+#### Posisi kamera (sama untuk semua subjek)
+
+- Kamera di **samping kanan pasien**, sehingga kepala pasien ada di **sisi kiri frame**
+  (seperti sesi P1/P2 v1).
+- Jarak, tinggi, dan sudut kamera **ditandai** di kasur/tiang supaya sama di setiap sesi.
+- Frame mencakup kepala sampai perut, dan tangan yang diangkat ke dahi tidak terpotong.
+
+#### Bentuk pose
 
 | Kelas | Cara melakukan | Ciri utama di kamera | Hindari |
 | :--- | :--- | :--- | :--- |
-| `Tolong` | **Dua lengan menyilang membentuk X** di depan dada, kedua tangan mengepal | Dua tangan, bersilang, di dada | Silangan terlalu rendah (di perut), nanti mirip tangan terlipat santai |
-| `Sakit` | **Kedua telunjuk saling menunjuk** (ujung hampir bersentuhan) di depan dada, jari lain mengepal | Dua tangan, **tidak** bersilang, ada celah di tengah | Kedua tangan saling menempel atau bertumpuk |
-| `Toilet` | **Kepalan satu tangan dengan kelingking diangkat** (gestur "mau pipis" yang umum di Indonesia), di depan dada | Satu tangan setinggi dada, mengepal, ada satu jari tegak | Mengangkat telunjuk, karena mirip `Sakit` |
-| `Netral` | Tidak berisyarat: tangan di atas selimut, garuk kepala, betulin selimut, pegang HP, usap wajah, ganti posisi tidur, tangan terlipat santai di perut | Apa saja selain 3 pose di atas | Diam saja di satu posisi. Netral harus **paling beragam** |
+| `Tolong` | **Satu lengan menyilang ke dada**, tangan di dekat **pundak seberang**. **Jempol dan telunjuk membentuk ceklis**, jari lain mengepal. **Punggung tangan menghadap kamera** | Lengan melintang dada, tangan di pundak | Tangan turun ke perut atau telapak menempel di dada, karena mirip `Netral` |
+| `Toilet` | Satu tangan: **jempol dan kelingking diangkat**, telunjuk ditekuk ke atas jempol, jari tengah dan manis mengepal | Satu tangan terangkat dengan dua jari tegak di ujung kiri-kanan | Kelingking atau jempol tidak terlihat jelas dari kamera |
+| `Sakit` | **Lengan diangkat, tangan ditekuk, telunjuk menunjuk dahi**, jari lain mengepal | Lengan terangkat, tangan di dahi | Telapak menempel di dahi (mirip usap wajah di `Netral`) |
+| `Netral` | Tidak berisyarat, tapi **tangan terlihat**: tangan di selimut/perut, garuk kepala, pegang HP, betulin selimut, usap wajah, tangan terlipat | Apa saja selain 3 pose di atas | Tangan selalu di luar frame. Netral harus **paling beragam** |
 
-`Tolong` adalah kelas prioritas tertinggi (pengganti `Darurat`), jadi aturan
-*Hold-to-Confirm* yang lebih ketat untuk Darurat berlaku untuk `Tolong`.
+`Tolong` adalah kelas prioritas tertinggi (pengganti `Darurat`), jadi aturan ≥6 frame dan
+bypass HC-SR04 berlaku untuk `Tolong`.
+
+Ambil **1 foto contoh per pose** dari sesi pertama dan bagikan ke semua subjek sebelum
+mereka merekam, supaya bentuknya benar-benar sama.
 
 ### Aturan saat merekam
 
 - Tahan pose dengan **jelas dan mantap**, karena di demo pasien harus menahannya 2 detik
   (*Hold-to-Confirm*).
-- Untuk `Toilet` (satu tangan), rekam **separuh dengan tangan kanan dan separuh dengan
+- `Tolong`, `Toilet`, dan `Sakit` dibagi otomatis: **separuh tangan kanan, separuh
   tangan kiri**.
-- Di antara foto dalam satu sesi, **geser sedikit** posisi, sudut, dan jarak. Jangan kaku
-  di satu titik.
-- Tangan harus selalu masuk **kotak hijau** di preview.
-- Di posisi `berbaring`, lakukan pose seperti orang yang memang sedang berbaring. Jangan
-  sampai bangun duduk.
+- Di antara foto, **geser sedikit** posisi tangan, sudut, dan jarak. Jangan kaku di satu
+  titik, tapi bentuk pose tetap sama.
+- Di posisi `berbaring`, lakukan pose seperti orang yang memang sedang berbaring.
+- Kalau bisa, pakai baju yang warnanya kontras dengan kulit supaya tangan terlihat jelas.
 
 ### Pasangan yang paling rawan tertukar
 
-1. `Sakit` dan `Tolong`: sama-sama dua tangan di dada. Bedanya bersilang atau tidak.
-2. `Tolong` dan `Netral` (tangan terlipat santai): bedanya silangan X tinggi di dada
-   dengan kepalan, vs lengan terlipat rendah di perut. Rekam Netral "tangan terlipat"
-   dengan sengaja supaya model belajar bedanya.
-3. `Toilet` dan `Sakit`: sama-sama jari tegak di dada. Bedanya satu tangan vs dua tangan,
-   dan kelingking vs telunjuk.
-
-**Uji kecil dulu sebelum rekam semua orang:** rekam 1 subjek, 4 kelas, kondisi terang,
-10 foto per kelas (1 sesi). Latih model di Edge Impulse, lalu lihat confusion matrix.
-Kalau ada pasangan di atas yang saling tertukar lebih dari ~20%, ubah bentuk salah satu
-pose dulu.
+1. `Toilet` dan `Tolong`: keduanya satu tangan dengan dua jari terbuka. Bedanya **letak
+   tangan** (pundak seberang vs bebas di depan badan) dan **jari yang terbuka** (jempol +
+   telunjuk vs jempol + kelingking). Detail jari kecil di 96×96, jadi letak tangan yang
+   paling menentukan.
+2. `Sakit` dan `Netral` (garuk kepala, usap wajah): keduanya tangan di kepala. Rekam Netral
+   "garuk kepala" dan "usap wajah" dengan sengaja supaya model belajar bedanya.
+3. `Tolong` dan `Netral` (tangan terlipat): pastikan tangan `Tolong` benar-benar di
+   pundak, bukan di dada bawah.
 
 ## Bagian 2: Model, augmentasi, dan FOMO
 

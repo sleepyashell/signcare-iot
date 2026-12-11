@@ -21,3 +21,7 @@ dataset/
 data/images/
 data/pilot/
 data/edge_impulse/
+
+# Export Edge Impulse lain (berisi foto) dan file sementara SQLite
+data/edge_impulse_fomo/
+dashboard/logs/*.db-*

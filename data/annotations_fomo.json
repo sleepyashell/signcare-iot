@@ -1,0 +1,2167 @@
+{
+  "version": 1,
+  "image_width": 320,
+  "image_height": 240,
+  "boxes": {
+    "img_0021.jpg": [
+      {
+        "label": "Tolong",
+        "x": 168,
+        "y": 50,
+        "width": 68,
+        "height": 76
+      }
+    ],
+    "img_0022.jpg": [
+      {
+        "label": "Tolong",
+        "x": 170,
+        "y": 54,
+        "width": 65,
+        "height": 76
+      }
+    ],
+    "img_0023.jpg": [
+      {
+        "label": "Tolong",
+        "x": 164,
+        "y": 52,
+        "width": 68,
+        "height": 72
+      }
+    ],
+    "img_0024.jpg": [
+      {
+        "label": "Tolong",
+        "x": 162,
+        "y": 48,
+        "width": 68,
+        "height": 76
+      }
+    ],
+    "img_0025.jpg": [
+      {
+        "label": "Tolong",
+        "x": 162,
+        "y": 52,
+        "width": 66,
+        "height": 72
+      }
+    ],
+    "img_0026.jpg": [
+      {
+        "label": "Tolong",
+        "x": 164,
+        "y": 47,
+        "width": 66,
+        "height": 73
+      }
+    ],
+    "img_0027.jpg": [
+      {
+        "label": "Tolong",
+        "x": 165,
+        "y": 52,
+        "width": 67,
+        "height": 68
+      }
+    ],
+    "img_0028.jpg": [
+      {
+        "label": "Tolong",
+        "x": 162,
+        "y": 50,
+        "width": 66,
+        "height": 64
+      }
+    ],
+    "img_0029.jpg": [
+      {
+        "label": "Tolong",
+        "x": 158,
+        "y": 38,
+        "width": 63,
+        "height": 56
+      }
+    ],
+    "img_0030.jpg": [
+      {
+        "label": "Tolong",
+        "x": 159,
+        "y": 43,
+        "width": 67,
+        "height": 60
+      }
+    ],
+    "img_0031.jpg": [
+      {
+        "label": "Tolong",
+        "x": 94,
+        "y": 98,
+        "width": 84,
+        "height": 55
+      }
+    ],
+    "img_0032.jpg": [
+      {
+        "label": "Tolong",
+        "x": 96,
+        "y": 97,
+        "width": 87,
+        "height": 57
+      }
+    ],
+    "img_0033.jpg": [
+      {
+        "label": "Tolong",
+        "x": 101,
+        "y": 90,
+        "width": 87,
+        "height": 54
+      }
+    ],
+    "img_0034.jpg": [
+      {
+        "label": "Tolong",
+        "x": 96,
+        "y": 86,
+        "width": 90,
+        "height": 50
+      }
+    ],
+    "img_0035.jpg": [
+      {
+        "label": "Tolong",
+        "x": 100,
+        "y": 88,
+        "width": 88,
+        "height": 48
+      }
+    ],
+    "img_0036.jpg": [
+      {
+        "label": "Tolong",
+        "x": 102,
+        "y": 85,
+        "width": 90,
+        "height": 52
+      }
+    ],
+    "img_0037.jpg": [
+      {
+        "label": "Tolong",
+        "x": 106,
+        "y": 83,
+        "width": 86,
+        "height": 49
+      }
+    ],
+    "img_0038.jpg": [
+      {
+        "label": "Tolong",
+        "x": 98,
+        "y": 80,
+        "width": 83,
+        "height": 50
+      }
+    ],
+    "img_0039.jpg": [
+      {
+        "label": "Tolong",
+        "x": 99,
+        "y": 84,
+        "width": 81,
+        "height": 53
+      }
+    ],
+    "img_0040.jpg": [
+      {
+        "label": "Tolong",
+        "x": 89,
+        "y": 76,
+        "width": 85,
+        "height": 52
+      }
+    ],
+    "img_0041.jpg": [
+      {
+        "label": "Toilet",
+        "x": 174,
+        "y": 68,
+        "width": 66,
+        "height": 93
+      }
+    ],
+    "img_0042.jpg": [
+      {
+        "label": "Toilet",
+        "x": 166,
+        "y": 68,
+        "width": 66,
+        "height": 92
+      }
+    ],
+    "img_0043.jpg": [
+      {
+        "label": "Toilet",
+        "x": 170,
+        "y": 70,
+        "width": 64,
+        "height": 90
+      }
+    ],
+    "img_0044.jpg": [
+      {
+        "label": "Toilet",
+        "x": 173,
+        "y": 72,
+        "width": 74,
+        "height": 90
+      }
+    ],
+    "img_0045.jpg": [
+      {
+        "label": "Toilet",
+        "x": 174,
+        "y": 72,
+        "width": 72,
+        "height": 93
+      }
+    ],
+    "img_0046.jpg": [
+      {
+        "label": "Toilet",
+        "x": 172,
+        "y": 78,
+        "width": 68,
+        "height": 84
+      }
+    ],
+    "img_0047.jpg": [
+      {
+        "label": "Toilet",
+        "x": 158,
+        "y": 46,
+        "width": 74,
+        "height": 92
+      }
+    ],
+    "img_0048.jpg": [
+      {
+        "label": "Toilet",
+        "x": 172,
+        "y": 45,
+        "width": 66,
+        "height": 95
+      }
+    ],
+    "img_0049.jpg": [
+      {
+        "label": "Toilet",
+        "x": 173,
+        "y": 48,
+        "width": 67,
+        "height": 86
+      }
+    ],
+    "img_0050.jpg": [
+      {
+        "label": "Toilet",
+        "x": 174,
+        "y": 40,
+        "width": 64,
+        "height": 84
+      }
+    ],
+    "img_0051.jpg": [
+      {
+        "label": "Toilet",
+        "x": 174,
+        "y": 18,
+        "width": 34,
+        "height": 60
+      }
+    ],
+    "img_0052.jpg": [
+      {
+        "label": "Toilet",
+        "x": 181,
+        "y": 16,
+        "width": 33,
+        "height": 60
+      }
+    ],
+    "img_0053.jpg": [
+      {
+        "label": "Toilet",
+        "x": 192,
+        "y": 21,
+        "width": 34,
+        "height": 57
+      }
+    ],
+    "img_0054.jpg": [
+      {
+        "label": "Toilet",
+        "x": 198,
+        "y": 36,
+        "width": 36,
+        "height": 56
+      }
+    ],
+    "img_0055.jpg": [
+      {
+        "label": "Toilet",
+        "x": 197,
+        "y": 45,
+        "width": 38,
+        "height": 58
+      }
+    ],
+    "img_0056.jpg": [
+      {
+        "label": "Toilet",
+        "x": 200,
+        "y": 45,
+        "width": 40,
+        "height": 57
+      }
+    ],
+    "img_0057.jpg": [
+      {
+        "label": "Toilet",
+        "x": 201,
+        "y": 42,
+        "width": 38,
+        "height": 62
+      }
+    ],
+    "img_0058.jpg": [
+      {
+        "label": "Toilet",
+        "x": 196,
+        "y": 40,
+        "width": 42,
+        "height": 60
+      }
+    ],
+    "img_0059.jpg": [
+      {
+        "label": "Toilet",
+        "x": 200,
+        "y": 44,
+        "width": 40,
+        "height": 54
+      }
+    ],
+    "img_0060.jpg": [
+      {
+        "label": "Toilet",
+        "x": 202,
+        "y": 38,
+        "width": 42,
+        "height": 52
+      }
+    ],
+    "img_0061.jpg": [
+      {
+        "label": "Sakit",
+        "x": 53,
+        "y": 106,
+        "width": 63,
+        "height": 45
+      }
+    ],
+    "img_0062.jpg": [
+      {
+        "label": "Sakit",
+        "x": 34,
+        "y": 102,
+        "width": 73,
+        "height": 45
+      }
+    ],
+    "img_0063.jpg": [
+      {
+        "label": "Sakit",
+        "x": 38,
+        "y": 104,
+        "width": 70,
+        "height": 38
+      }
+    ],
+    "img_0064.jpg": [
+      {
+        "label": "Sakit",
+        "x": 34,
+        "y": 103,
+        "width": 72,
+        "height": 44
+      }
+    ],
+    "img_0065.jpg": [
+      {
+        "label": "Sakit",
+        "x": 34,
+        "y": 100,
+        "width": 70,
+        "height": 45
+      }
+    ],
+    "img_0066.jpg": [
+      {
+        "label": "Sakit",
+        "x": 42,
+        "y": 95,
+        "width": 67,
+        "height": 47
+      }
+    ],
+    "img_0067.jpg": [
+      {
+        "label": "Sakit",
+        "x": 40,
+        "y": 96,
+        "width": 66,
+        "height": 44
+      }
+    ],
+    "img_0068.jpg": [
+      {
+        "label": "Sakit",
+        "x": 34,
+        "y": 95,
+        "width": 65,
+        "height": 47
+      }
+    ],
+    "img_0069.jpg": [
+      {
+        "label": "Sakit",
+        "x": 38,
+        "y": 86,
+        "width": 68,
+        "height": 50
+      }
+    ],
+    "img_0070.jpg": [
+      {
+        "label": "Sakit",
+        "x": 46,
+        "y": 94,
+        "width": 62,
+        "height": 50
+      }
+    ],
+    "img_0071.jpg": [
+      {
+        "label": "Sakit",
+        "x": 112,
+        "y": 30,
+        "width": 39,
+        "height": 82
+      }
+    ],
+    "img_0072.jpg": [
+      {
+        "label": "Sakit",
+        "x": 120,
+        "y": 24,
+        "width": 38,
+        "height": 84
+      }
+    ],
+    "img_0073.jpg": [
+      {
+        "label": "Sakit",
+        "x": 124,
+        "y": 30,
+        "width": 35,
+        "height": 86
+      }
+    ],
+    "img_0074.jpg": [
+      {
+        "label": "Sakit",
+        "x": 123,
+        "y": 32,
+        "width": 39,
+        "height": 86
+      }
+    ],
+    "img_0075.jpg": [
+      {
+        "label": "Sakit",
+        "x": 121,
+        "y": 34,
+        "width": 39,
+        "height": 86
+      }
+    ],
+    "img_0076.jpg": [
+      {
+        "label": "Sakit",
+        "x": 121,
+        "y": 30,
+        "width": 37,
+        "height": 88
+      }
+    ],
+    "img_0077.jpg": [
+      {
+        "label": "Sakit",
+        "x": 118,
+        "y": 30,
+        "width": 40,
+        "height": 86
+      }
+    ],
+    "img_0078.jpg": [
+      {
+        "label": "Sakit",
+        "x": 126,
+        "y": 26,
+        "width": 34,
+        "height": 80
+      }
+    ],
+    "img_0079.jpg": [
+      {
+        "label": "Sakit",
+        "x": 128,
+        "y": 26,
+        "width": 34,
+        "height": 80
+      }
+    ],
+    "img_0080.jpg": [
+      {
+        "label": "Sakit",
+        "x": 129,
+        "y": 26,
+        "width": 33,
+        "height": 80
+      }
+    ],
+    "img_0101.jpg": [
+      {
+        "label": "Tolong",
+        "x": 166,
+        "y": 44,
+        "width": 66,
+        "height": 67
+      }
+    ],
+    "img_0102.jpg": [
+      {
+        "label": "Tolong",
+        "x": 170,
+        "y": 44,
+        "width": 65,
+        "height": 70
+      }
+    ],
+    "img_0103.jpg": [
+      {
+        "label": "Tolong",
+        "x": 174,
+        "y": 45,
+        "width": 65,
+        "height": 71
+      }
+    ],
+    "img_0104.jpg": [
+      {
+        "label": "Tolong",
+        "x": 176,
+        "y": 50,
+        "width": 62,
+        "height": 67
+      }
+    ],
+    "img_0105.jpg": [
+      {
+        "label": "Tolong",
+        "x": 172,
+        "y": 46,
+        "width": 66,
+        "height": 75
+      }
+    ],
+    "img_0106.jpg": [
+      {
+        "label": "Tolong",
+        "x": 168,
+        "y": 49,
+        "width": 72,
+        "height": 77
+      }
+    ],
+    "img_0107.jpg": [
+      {
+        "label": "Tolong",
+        "x": 166,
+        "y": 46,
+        "width": 72,
+        "height": 86
+      }
+    ],
+    "img_0108.jpg": [
+      {
+        "label": "Tolong",
+        "x": 170,
+        "y": 50,
+        "width": 69,
+        "height": 82
+      }
+    ],
+    "img_0109.jpg": [
+      {
+        "label": "Tolong",
+        "x": 168,
+        "y": 49,
+        "width": 72,
+        "height": 82
+      }
+    ],
+    "img_0110.jpg": [
+      {
+        "label": "Tolong",
+        "x": 168,
+        "y": 48,
+        "width": 72,
+        "height": 83
+      }
+    ],
+    "img_0111.jpg": [
+      {
+        "label": "Tolong",
+        "x": 98,
+        "y": 135,
+        "width": 92,
+        "height": 86
+      }
+    ],
+    "img_0112.jpg": [
+      {
+        "label": "Tolong",
+        "x": 100,
+        "y": 134,
+        "width": 102,
+        "height": 82
+      }
+    ],
+    "img_0113.jpg": [
+      {
+        "label": "Tolong",
+        "x": 104,
+        "y": 137,
+        "width": 98,
+        "height": 81
+      }
+    ],
+    "img_0114.jpg": [
+      {
+        "label": "Tolong",
+        "x": 104,
+        "y": 136,
+        "width": 98,
+        "height": 82
+      }
+    ],
+    "img_0115.jpg": [
+      {
+        "label": "Tolong",
+        "x": 106,
+        "y": 144,
+        "width": 94,
+        "height": 78
+      }
+    ],
+    "img_0116.jpg": [
+      {
+        "label": "Tolong",
+        "x": 110,
+        "y": 145,
+        "width": 92,
+        "height": 77
+      }
+    ],
+    "img_0117.jpg": [
+      {
+        "label": "Tolong",
+        "x": 110,
+        "y": 144,
+        "width": 106,
+        "height": 78
+      }
+    ],
+    "img_0118.jpg": [
+      {
+        "label": "Tolong",
+        "x": 110,
+        "y": 146,
+        "width": 90,
+        "height": 76
+      }
+    ],
+    "img_0119.jpg": [
+      {
+        "label": "Tolong",
+        "x": 112,
+        "y": 144,
+        "width": 86,
+        "height": 80
+      }
+    ],
+    "img_0120.jpg": [
+      {
+        "label": "Tolong",
+        "x": 112,
+        "y": 151,
+        "width": 88,
+        "height": 75
+      }
+    ],
+    "img_0121.jpg": [
+      {
+        "label": "Toilet",
+        "x": 143,
+        "y": 60,
+        "width": 90,
+        "height": 118
+      }
+    ],
+    "img_0122.jpg": [
+      {
+        "label": "Toilet",
+        "x": 140,
+        "y": 60,
+        "width": 92,
+        "height": 103
+      }
+    ],
+    "img_0123.jpg": [
+      {
+        "label": "Toilet",
+        "x": 142,
+        "y": 56,
+        "width": 92,
+        "height": 110
+      }
+    ],
+    "img_0124.jpg": [
+      {
+        "label": "Toilet",
+        "x": 142,
+        "y": 60,
+        "width": 93,
+        "height": 103
+      }
+    ],
+    "img_0125.jpg": [
+      {
+        "label": "Toilet",
+        "x": 142,
+        "y": 54,
+        "width": 90,
+        "height": 108
+      }
+    ],
+    "img_0126.jpg": [
+      {
+        "label": "Toilet",
+        "x": 144,
+        "y": 56,
+        "width": 94,
+        "height": 107
+      }
+    ],
+    "img_0127.jpg": [
+      {
+        "label": "Toilet",
+        "x": 146,
+        "y": 50,
+        "width": 97,
+        "height": 116
+      }
+    ],
+    "img_0128.jpg": [
+      {
+        "label": "Toilet",
+        "x": 148,
+        "y": 53,
+        "width": 97,
+        "height": 109
+      }
+    ],
+    "img_0129.jpg": [
+      {
+        "label": "Toilet",
+        "x": 156,
+        "y": 52,
+        "width": 90,
+        "height": 110
+      }
+    ],
+    "img_0130.jpg": [
+      {
+        "label": "Toilet",
+        "x": 156,
+        "y": 49,
+        "width": 93,
+        "height": 111
+      }
+    ],
+    "img_0131.jpg": [
+      {
+        "label": "Toilet",
+        "x": 142,
+        "y": 4,
+        "width": 96,
+        "height": 80
+      }
+    ],
+    "img_0132.jpg": [
+      {
+        "label": "Toilet",
+        "x": 138,
+        "y": 2,
+        "width": 95,
+        "height": 87
+      }
+    ],
+    "img_0133.jpg": [
+      {
+        "label": "Toilet",
+        "x": 144,
+        "y": 14,
+        "width": 108,
+        "height": 82
+      }
+    ],
+    "img_0134.jpg": [
+      {
+        "label": "Toilet",
+        "x": 142,
+        "y": 17,
+        "width": 104,
+        "height": 81
+      }
+    ],
+    "img_0135.jpg": [
+      {
+        "label": "Toilet",
+        "x": 144,
+        "y": 24,
+        "width": 103,
+        "height": 82
+      }
+    ],
+    "img_0136.jpg": [
+      {
+        "label": "Toilet",
+        "x": 152,
+        "y": 16,
+        "width": 90,
+        "height": 88
+      }
+    ],
+    "img_0137.jpg": [
+      {
+        "label": "Toilet",
+        "x": 148,
+        "y": 28,
+        "width": 88,
+        "height": 81
+      }
+    ],
+    "img_0138.jpg": [
+      {
+        "label": "Toilet",
+        "x": 158,
+        "y": 28,
+        "width": 87,
+        "height": 81
+      }
+    ],
+    "img_0139.jpg": [
+      {
+        "label": "Toilet",
+        "x": 158,
+        "y": 31,
+        "width": 88,
+        "height": 79
+      }
+    ],
+    "img_0140.jpg": [
+      {
+        "label": "Toilet",
+        "x": 158,
+        "y": 29,
+        "width": 90,
+        "height": 83
+      }
+    ],
+    "img_0141.jpg": [
+      {
+        "label": "Sakit",
+        "x": 82,
+        "y": 42,
+        "width": 80,
+        "height": 45
+      }
+    ],
+    "img_0142.jpg": [
+      {
+        "label": "Sakit",
+        "x": 76,
+        "y": 44,
+        "width": 72,
+        "height": 44
+      }
+    ],
+    "img_0143.jpg": [
+      {
+        "label": "Sakit",
+        "x": 80,
+        "y": 47,
+        "width": 70,
+        "height": 41
+      }
+    ],
+    "img_0144.jpg": [
+      {
+        "label": "Sakit",
+        "x": 80,
+        "y": 52,
+        "width": 66,
+        "height": 44
+      }
+    ],
+    "img_0145.jpg": [
+      {
+        "label": "Sakit",
+        "x": 80,
+        "y": 54,
+        "width": 70,
+        "height": 42
+      }
+    ],
+    "img_0146.jpg": [
+      {
+        "label": "Sakit",
+        "x": 82,
+        "y": 52,
+        "width": 74,
+        "height": 41
+      }
+    ],
+    "img_0147.jpg": [
+      {
+        "label": "Sakit",
+        "x": 86,
+        "y": 54,
+        "width": 74,
+        "height": 42
+      }
+    ],
+    "img_0148.jpg": [
+      {
+        "label": "Sakit",
+        "x": 91,
+        "y": 56,
+        "width": 70,
+        "height": 44
+      }
+    ],
+    "img_0149.jpg": [
+      {
+        "label": "Sakit",
+        "x": 86,
+        "y": 56,
+        "width": 71,
+        "height": 42
+      }
+    ],
+    "img_0150.jpg": [
+      {
+        "label": "Sakit",
+        "x": 84,
+        "y": 61,
+        "width": 70,
+        "height": 38
+      }
+    ],
+    "img_0151.jpg": [
+      {
+        "label": "Sakit",
+        "x": 144,
+        "y": 28,
+        "width": 56,
+        "height": 58
+      }
+    ],
+    "img_0152.jpg": [
+      {
+        "label": "Sakit",
+        "x": 134,
+        "y": 26,
+        "width": 53,
+        "height": 62
+      }
+    ],
+    "img_0153.jpg": [
+      {
+        "label": "Sakit",
+        "x": 128,
+        "y": 22,
+        "width": 48,
+        "height": 60
+      }
+    ],
+    "img_0154.jpg": [
+      {
+        "label": "Sakit",
+        "x": 130,
+        "y": 18,
+        "width": 48,
+        "height": 61
+      }
+    ],
+    "img_0155.jpg": [
+      {
+        "label": "Sakit",
+        "x": 130,
+        "y": 16,
+        "width": 47,
+        "height": 64
+      }
+    ],
+    "img_0156.jpg": [
+      {
+        "label": "Sakit",
+        "x": 130,
+        "y": 20,
+        "width": 47,
+        "height": 58
+      }
+    ],
+    "img_0157.jpg": [
+      {
+        "label": "Sakit",
+        "x": 128,
+        "y": 18,
+        "width": 50,
+        "height": 62
+      }
+    ],
+    "img_0158.jpg": [
+      {
+        "label": "Sakit",
+        "x": 128,
+        "y": 12,
+        "width": 47,
+        "height": 64
+      }
+    ],
+    "img_0159.jpg": [
+      {
+        "label": "Sakit",
+        "x": 132,
+        "y": 18,
+        "width": 44,
+        "height": 60
+      }
+    ],
+    "img_0160.jpg": [
+      {
+        "label": "Sakit",
+        "x": 138,
+        "y": 17,
+        "width": 44,
+        "height": 64
+      }
+    ],
+    "img_0181.jpg": [
+      {
+        "label": "Tolong",
+        "x": 196,
+        "y": 66,
+        "width": 64,
+        "height": 56
+      }
+    ],
+    "img_0182.jpg": [
+      {
+        "label": "Tolong",
+        "x": 194,
+        "y": 65,
+        "width": 66,
+        "height": 61
+      }
+    ],
+    "img_0183.jpg": [
+      {
+        "label": "Tolong",
+        "x": 204,
+        "y": 62,
+        "width": 66,
+        "height": 60
+      }
+    ],
+    "img_0184.jpg": [
+      {
+        "label": "Tolong",
+        "x": 200,
+        "y": 67,
+        "width": 66,
+        "height": 54
+      }
+    ],
+    "img_0185.jpg": [
+      {
+        "label": "Tolong",
+        "x": 202,
+        "y": 48,
+        "width": 62,
+        "height": 61
+      }
+    ],
+    "img_0186.jpg": [
+      {
+        "label": "Tolong",
+        "x": 200,
+        "y": 56,
+        "width": 66,
+        "height": 58
+      }
+    ],
+    "img_0187.jpg": [
+      {
+        "label": "Tolong",
+        "x": 195,
+        "y": 52,
+        "width": 67,
+        "height": 62
+      }
+    ],
+    "img_0188.jpg": [
+      {
+        "label": "Tolong",
+        "x": 200,
+        "y": 50,
+        "width": 70,
+        "height": 60
+      }
+    ],
+    "img_0189.jpg": [
+      {
+        "label": "Tolong",
+        "x": 200,
+        "y": 51,
+        "width": 68,
+        "height": 62
+      }
+    ],
+    "img_0190.jpg": [
+      {
+        "label": "Tolong",
+        "x": 192,
+        "y": 50,
+        "width": 70,
+        "height": 56
+      }
+    ],
+    "img_0191.jpg": [
+      {
+        "label": "Tolong",
+        "x": 151,
+        "y": 104,
+        "width": 90,
+        "height": 55
+      }
+    ],
+    "img_0192.jpg": [
+      {
+        "label": "Tolong",
+        "x": 156,
+        "y": 112,
+        "width": 96,
+        "height": 47
+      }
+    ],
+    "img_0193.jpg": [
+      {
+        "label": "Tolong",
+        "x": 156,
+        "y": 106,
+        "width": 90,
+        "height": 50
+      }
+    ],
+    "img_0194.jpg": [
+      {
+        "label": "Tolong",
+        "x": 179,
+        "y": 105,
+        "width": 79,
+        "height": 55
+      }
+    ],
+    "img_0195.jpg": [
+      {
+        "label": "Tolong",
+        "x": 171,
+        "y": 101,
+        "width": 83,
+        "height": 61
+      }
+    ],
+    "img_0196.jpg": [
+      {
+        "label": "Tolong",
+        "x": 176,
+        "y": 108,
+        "width": 79,
+        "height": 55
+      }
+    ],
+    "img_0197.jpg": [
+      {
+        "label": "Tolong",
+        "x": 180,
+        "y": 109,
+        "width": 77,
+        "height": 55
+      }
+    ],
+    "img_0198.jpg": [
+      {
+        "label": "Tolong",
+        "x": 165,
+        "y": 110,
+        "width": 87,
+        "height": 54
+      }
+    ],
+    "img_0199.jpg": [
+      {
+        "label": "Tolong",
+        "x": 165,
+        "y": 110,
+        "width": 84,
+        "height": 52
+      }
+    ],
+    "img_0200.jpg": [
+      {
+        "label": "Tolong",
+        "x": 170,
+        "y": 109,
+        "width": 75,
+        "height": 51
+      }
+    ],
+    "img_0201.jpg": [
+      {
+        "label": "Toilet",
+        "x": 144,
+        "y": 58,
+        "width": 62,
+        "height": 84
+      }
+    ],
+    "img_0202.jpg": [
+      {
+        "label": "Toilet",
+        "x": 144,
+        "y": 59,
+        "width": 66,
+        "height": 83
+      }
+    ],
+    "img_0203.jpg": [
+      {
+        "label": "Toilet",
+        "x": 138,
+        "y": 58,
+        "width": 66,
+        "height": 86
+      }
+    ],
+    "img_0204.jpg": [
+      {
+        "label": "Toilet",
+        "x": 136,
+        "y": 54,
+        "width": 66,
+        "height": 87
+      }
+    ],
+    "img_0205.jpg": [
+      {
+        "label": "Toilet",
+        "x": 136,
+        "y": 60,
+        "width": 62,
+        "height": 85
+      }
+    ],
+    "img_0206.jpg": [
+      {
+        "label": "Toilet",
+        "x": 134,
+        "y": 57,
+        "width": 62,
+        "height": 91
+      }
+    ],
+    "img_0207.jpg": [
+      {
+        "label": "Toilet",
+        "x": 138,
+        "y": 56,
+        "width": 68,
+        "height": 92
+      }
+    ],
+    "img_0208.jpg": [
+      {
+        "label": "Toilet",
+        "x": 146,
+        "y": 58,
+        "width": 62,
+        "height": 88
+      }
+    ],
+    "img_0209.jpg": [
+      {
+        "label": "Toilet",
+        "x": 148,
+        "y": 58,
+        "width": 64,
+        "height": 93
+      }
+    ],
+    "img_0210.jpg": [
+      {
+        "label": "Toilet",
+        "x": 146,
+        "y": 54,
+        "width": 64,
+        "height": 88
+      }
+    ],
+    "img_0211.jpg": [
+      {
+        "label": "Toilet",
+        "x": 164,
+        "y": 50,
+        "width": 69,
+        "height": 77
+      }
+    ],
+    "img_0212.jpg": [
+      {
+        "label": "Toilet",
+        "x": 178,
+        "y": 45,
+        "width": 70,
+        "height": 74
+      }
+    ],
+    "img_0213.jpg": [
+      {
+        "label": "Toilet",
+        "x": 176,
+        "y": 19,
+        "width": 73,
+        "height": 79
+      }
+    ],
+    "img_0214.jpg": [
+      {
+        "label": "Toilet",
+        "x": 174,
+        "y": 24,
+        "width": 75,
+        "height": 76
+      }
+    ],
+    "img_0215.jpg": [
+      {
+        "label": "Toilet",
+        "x": 178,
+        "y": 24,
+        "width": 74,
+        "height": 78
+      }
+    ],
+    "img_0216.jpg": [
+      {
+        "label": "Toilet",
+        "x": 178,
+        "y": 28,
+        "width": 72,
+        "height": 76
+      }
+    ],
+    "img_0217.jpg": [
+      {
+        "label": "Toilet",
+        "x": 186,
+        "y": 31,
+        "width": 70,
+        "height": 76
+      }
+    ],
+    "img_0218.jpg": [
+      {
+        "label": "Toilet",
+        "x": 186,
+        "y": 31,
+        "width": 70,
+        "height": 74
+      }
+    ],
+    "img_0219.jpg": [
+      {
+        "label": "Toilet",
+        "x": 183,
+        "y": 31,
+        "width": 71,
+        "height": 73
+      }
+    ],
+    "img_0220.jpg": [
+      {
+        "label": "Toilet",
+        "x": 182,
+        "y": 30,
+        "width": 72,
+        "height": 72
+      }
+    ],
+    "img_0221.jpg": [
+      {
+        "label": "Sakit",
+        "x": 112,
+        "y": 48,
+        "width": 46,
+        "height": 68
+      }
+    ],
+    "img_0222.jpg": [
+      {
+        "label": "Sakit",
+        "x": 104,
+        "y": 41,
+        "width": 50,
+        "height": 43
+      }
+    ],
+    "img_0223.jpg": [
+      {
+        "label": "Sakit",
+        "x": 96,
+        "y": 54,
+        "width": 56,
+        "height": 38
+      }
+    ],
+    "img_0224.jpg": [
+      {
+        "label": "Sakit",
+        "x": 108,
+        "y": 41,
+        "width": 58,
+        "height": 40
+      }
+    ],
+    "img_0225.jpg": [
+      {
+        "label": "Sakit",
+        "x": 98,
+        "y": 60,
+        "width": 64,
+        "height": 39
+      }
+    ],
+    "img_0226.jpg": [
+      {
+        "label": "Sakit",
+        "x": 108,
+        "y": 56,
+        "width": 52,
+        "height": 44
+      }
+    ],
+    "img_0227.jpg": [
+      {
+        "label": "Sakit",
+        "x": 96,
+        "y": 68,
+        "width": 60,
+        "height": 43
+      }
+    ],
+    "img_0228.jpg": [
+      {
+        "label": "Sakit",
+        "x": 101,
+        "y": 73,
+        "width": 56,
+        "height": 46
+      }
+    ],
+    "img_0229.jpg": [
+      {
+        "label": "Sakit",
+        "x": 102,
+        "y": 70,
+        "width": 56,
+        "height": 48
+      }
+    ],
+    "img_0230.jpg": [
+      {
+        "label": "Sakit",
+        "x": 90,
+        "y": 78,
+        "width": 64,
+        "height": 47
+      }
+    ],
+    "img_0231.jpg": [
+      {
+        "label": "Sakit",
+        "x": 142,
+        "y": 56,
+        "width": 41,
+        "height": 60
+      }
+    ],
+    "img_0232.jpg": [
+      {
+        "label": "Sakit",
+        "x": 136,
+        "y": 57,
+        "width": 48,
+        "height": 62
+      }
+    ],
+    "img_0233.jpg": [
+      {
+        "label": "Sakit",
+        "x": 140,
+        "y": 57,
+        "width": 46,
+        "height": 61
+      }
+    ],
+    "img_0234.jpg": [
+      {
+        "label": "Sakit",
+        "x": 140,
+        "y": 60,
+        "width": 49,
+        "height": 60
+      }
+    ],
+    "img_0235.jpg": [
+      {
+        "label": "Sakit",
+        "x": 140,
+        "y": 63,
+        "width": 45,
+        "height": 57
+      }
+    ],
+    "img_0236.jpg": [
+      {
+        "label": "Sakit",
+        "x": 140,
+        "y": 66,
+        "width": 44,
+        "height": 57
+      }
+    ],
+    "img_0237.jpg": [
+      {
+        "label": "Sakit",
+        "x": 141,
+        "y": 62,
+        "width": 43,
+        "height": 59
+      }
+    ],
+    "img_0238.jpg": [
+      {
+        "label": "Sakit",
+        "x": 138,
+        "y": 67,
+        "width": 48,
+        "height": 57
+      }
+    ],
+    "img_0239.jpg": [
+      {
+        "label": "Sakit",
+        "x": 140,
+        "y": 64,
+        "width": 44,
+        "height": 58
+      }
+    ],
+    "img_0240.jpg": [
+      {
+        "label": "Sakit",
+        "x": 138,
+        "y": 63,
+        "width": 46,
+        "height": 61
+      }
+    ],
+    "img_0261.jpg": [
+      {
+        "label": "Tolong",
+        "x": 130,
+        "y": 102,
+        "width": 54,
+        "height": 62
+      }
+    ],
+    "img_0262.jpg": [
+      {
+        "label": "Tolong",
+        "x": 129,
+        "y": 91,
+        "width": 59,
+        "height": 63
+      }
+    ],
+    "img_0263.jpg": [
+      {
+        "label": "Tolong",
+        "x": 142,
+        "y": 67,
+        "width": 52,
+        "height": 61
+      }
+    ],
+    "img_0264.jpg": [
+      {
+        "label": "Tolong",
+        "x": 156,
+        "y": 64,
+        "width": 54,
+        "height": 64
+      }
+    ],
+    "img_0265.jpg": [
+      {
+        "label": "Tolong",
+        "x": 152,
+        "y": 62,
+        "width": 56,
+        "height": 58
+      }
+    ],
+    "img_0266.jpg": [
+      {
+        "label": "Tolong",
+        "x": 155,
+        "y": 54,
+        "width": 56,
+        "height": 68
+      }
+    ],
+    "img_0267.jpg": [
+      {
+        "label": "Tolong",
+        "x": 158,
+        "y": 59,
+        "width": 57,
+        "height": 61
+      }
+    ],
+    "img_0268.jpg": [
+      {
+        "label": "Tolong",
+        "x": 150,
+        "y": 52,
+        "width": 54,
+        "height": 60
+      }
+    ],
+    "img_0269.jpg": [
+      {
+        "label": "Tolong",
+        "x": 154,
+        "y": 66,
+        "width": 60,
+        "height": 59
+      }
+    ],
+    "img_0270.jpg": [
+      {
+        "label": "Tolong",
+        "x": 147,
+        "y": 63,
+        "width": 57,
+        "height": 61
+      }
+    ],
+    "img_0271.jpg": [
+      {
+        "label": "Tolong",
+        "x": 123,
+        "y": 138,
+        "width": 79,
+        "height": 52
+      }
+    ],
+    "img_0272.jpg": [
+      {
+        "label": "Tolong",
+        "x": 118,
+        "y": 132,
+        "width": 80,
+        "height": 47
+      }
+    ],
+    "img_0273.jpg": [
+      {
+        "label": "Tolong",
+        "x": 110,
+        "y": 140,
+        "width": 78,
+        "height": 44
+      }
+    ],
+    "img_0274.jpg": [
+      {
+        "label": "Tolong",
+        "x": 112,
+        "y": 138,
+        "width": 78,
+        "height": 40
+      }
+    ],
+    "img_0275.jpg": [
+      {
+        "label": "Tolong",
+        "x": 110,
+        "y": 138,
+        "width": 74,
+        "height": 44
+      }
+    ],
+    "img_0276.jpg": [
+      {
+        "label": "Tolong",
+        "x": 107,
+        "y": 137,
+        "width": 87,
+        "height": 45
+      }
+    ],
+    "img_0277.jpg": [
+      {
+        "label": "Tolong",
+        "x": 110,
+        "y": 136,
+        "width": 84,
+        "height": 46
+      }
+    ],
+    "img_0278.jpg": [
+      {
+        "label": "Tolong",
+        "x": 111,
+        "y": 142,
+        "width": 80,
+        "height": 38
+      }
+    ],
+    "img_0279.jpg": [
+      {
+        "label": "Tolong",
+        "x": 112,
+        "y": 134,
+        "width": 82,
+        "height": 41
+      }
+    ],
+    "img_0280.jpg": [
+      {
+        "label": "Tolong",
+        "x": 110,
+        "y": 139,
+        "width": 81,
+        "height": 41
+      }
+    ],
+    "img_0281.jpg": [
+      {
+        "label": "Toilet",
+        "x": 178,
+        "y": 14,
+        "width": 53,
+        "height": 108
+      }
+    ],
+    "img_0282.jpg": [
+      {
+        "label": "Toilet",
+        "x": 178,
+        "y": 13,
+        "width": 58,
+        "height": 109
+      }
+    ],
+    "img_0283.jpg": [
+      {
+        "label": "Toilet",
+        "x": 178,
+        "y": 23,
+        "width": 55,
+        "height": 103
+      }
+    ],
+    "img_0284.jpg": [
+      {
+        "label": "Toilet",
+        "x": 168,
+        "y": 32,
+        "width": 52,
+        "height": 94
+      }
+    ],
+    "img_0285.jpg": [
+      {
+        "label": "Toilet",
+        "x": 166,
+        "y": 33,
+        "width": 54,
+        "height": 99
+      }
+    ],
+    "img_0286.jpg": [
+      {
+        "label": "Toilet",
+        "x": 175,
+        "y": 24,
+        "width": 55,
+        "height": 98
+      }
+    ],
+    "img_0287.jpg": [
+      {
+        "label": "Toilet",
+        "x": 182,
+        "y": 26,
+        "width": 50,
+        "height": 98
+      }
+    ],
+    "img_0288.jpg": [
+      {
+        "label": "Toilet",
+        "x": 177,
+        "y": 28,
+        "width": 57,
+        "height": 98
+      }
+    ],
+    "img_0289.jpg": [
+      {
+        "label": "Toilet",
+        "x": 182,
+        "y": 24,
+        "width": 58,
+        "height": 100
+      }
+    ],
+    "img_0290.jpg": [
+      {
+        "label": "Toilet",
+        "x": 182,
+        "y": 25,
+        "width": 54,
+        "height": 99
+      }
+    ],
+    "img_0291.jpg": [
+      {
+        "label": "Toilet",
+        "x": 175,
+        "y": 40,
+        "width": 61,
+        "height": 68
+      }
+    ],
+    "img_0292.jpg": [
+      {
+        "label": "Toilet",
+        "x": 176,
+        "y": 42,
+        "width": 70,
+        "height": 58
+      }
+    ],
+    "img_0293.jpg": [
+      {
+        "label": "Toilet",
+        "x": 188,
+        "y": 40,
+        "width": 62,
+        "height": 62
+      }
+    ],
+    "img_0294.jpg": [
+      {
+        "label": "Toilet",
+        "x": 186,
+        "y": 34,
+        "width": 66,
+        "height": 69
+      }
+    ],
+    "img_0295.jpg": [
+      {
+        "label": "Toilet",
+        "x": 186,
+        "y": 32,
+        "width": 60,
+        "height": 60
+      }
+    ],
+    "img_0296.jpg": [
+      {
+        "label": "Toilet",
+        "x": 184,
+        "y": 32,
+        "width": 61,
+        "height": 60
+      }
+    ],
+    "img_0297.jpg": [
+      {
+        "label": "Toilet",
+        "x": 186,
+        "y": 32,
+        "width": 61,
+        "height": 62
+      }
+    ],
+    "img_0298.jpg": [
+      {
+        "label": "Toilet",
+        "x": 188,
+        "y": 32,
+        "width": 60,
+        "height": 66
+      }
+    ],
+    "img_0299.jpg": [
+      {
+        "label": "Toilet",
+        "x": 184,
+        "y": 38,
+        "width": 60,
+        "height": 57
+      }
+    ],
+    "img_0300.jpg": [
+      {
+        "label": "Toilet",
+        "x": 182,
+        "y": 38,
+        "width": 61,
+        "height": 54
+      }
+    ],
+    "img_0301.jpg": [
+      {
+        "label": "Sakit",
+        "x": 28,
+        "y": 88,
+        "width": 80,
+        "height": 32
+      }
+    ],
+    "img_0302.jpg": [
+      {
+        "label": "Sakit",
+        "x": 46,
+        "y": 93,
+        "width": 71,
+        "height": 31
+      }
+    ],
+    "img_0303.jpg": [
+      {
+        "label": "Sakit",
+        "x": 71,
+        "y": 77,
+        "width": 73,
+        "height": 36
+      }
+    ],
+    "img_0304.jpg": [
+      {
+        "label": "Sakit",
+        "x": 70,
+        "y": 74,
+        "width": 71,
+        "height": 40
+      }
+    ],
+    "img_0305.jpg": [
+      {
+        "label": "Sakit",
+        "x": 58,
+        "y": 78,
+        "width": 74,
+        "height": 35
+      }
+    ],
+    "img_0306.jpg": [
+      {
+        "label": "Sakit",
+        "x": 80,
+        "y": 69,
+        "width": 68,
+        "height": 36
+      }
+    ],
+    "img_0307.jpg": [
+      {
+        "label": "Sakit",
+        "x": 65,
+        "y": 68,
+        "width": 75,
+        "height": 39
+      }
+    ],
+    "img_0308.jpg": [
+      {
+        "label": "Sakit",
+        "x": 74,
+        "y": 70,
+        "width": 70,
+        "height": 34
+      }
+    ],
+    "img_0309.jpg": [
+      {
+        "label": "Sakit",
+        "x": 80,
+        "y": 67,
+        "width": 67,
+        "height": 35
+      }
+    ],
+    "img_0310.jpg": [
+      {
+        "label": "Sakit",
+        "x": 71,
+        "y": 66,
+        "width": 71,
+        "height": 36
+      }
+    ],
+    "img_0311.jpg": [
+      {
+        "label": "Sakit",
+        "x": 72,
+        "y": 52,
+        "width": 41,
+        "height": 76
+      }
+    ],
+    "img_0312.jpg": [
+      {
+        "label": "Sakit",
+        "x": 84,
+        "y": 40,
+        "width": 40,
+        "height": 84
+      }
+    ],
+    "img_0313.jpg": [
+      {
+        "label": "Sakit",
+        "x": 84,
+        "y": 45,
+        "width": 42,
+        "height": 80
+      }
+    ],
+    "img_0314.jpg": [
+      {
+        "label": "Sakit",
+        "x": 88,
+        "y": 52,
+        "width": 45,
+        "height": 74
+      }
+    ],
+    "img_0315.jpg": [
+      {
+        "label": "Sakit",
+        "x": 83,
+        "y": 55,
+        "width": 47,
+        "height": 71
+      }
+    ],
+    "img_0316.jpg": [
+      {
+        "label": "Sakit",
+        "x": 92,
+        "y": 34,
+        "width": 44,
+        "height": 91
+      }
+    ],
+    "img_0317.jpg": [
+      {
+        "label": "Sakit",
+        "x": 86,
+        "y": 39,
+        "width": 40,
+        "height": 85
+      }
+    ],
+    "img_0318.jpg": [
+      {
+        "label": "Sakit",
+        "x": 96,
+        "y": 33,
+        "width": 37,
+        "height": 81
+      }
+    ],
+    "img_0319.jpg": [
+      {
+        "label": "Sakit",
+        "x": 105,
+        "y": 28,
+        "width": 39,
+        "height": 76
+      }
+    ],
+    "img_0320.jpg": [
+      {
+        "label": "Sakit",
+        "x": 87,
+        "y": 24,
+        "width": 41,
+        "height": 82
+      }
+    ]
+  }
+}

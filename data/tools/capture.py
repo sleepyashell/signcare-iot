@@ -52,13 +52,16 @@ PERSONS = ["P1", "P2", "P3", "P4"]
 POSTURES = ["berbaring", "setengah_duduk"]
 LIGHTINGS = ["terang", "gelap", "gelap_led"]
 
-# Panduan singkat pose v2 (lengkapnya di data/README.md). Belum divalidasi BISINDO.
+# Panduan singkat pose v3 (kesepakatan tim 2026-12-11, lengkapnya di data/README.md).
+# Belum divalidasi BISINDO. Kamera di samping KANAN pasien (kepala di kiri frame).
 POSE_GUIDE = {
-    "Netral": "TIDAK berisyarat. Ganti-ganti: tangan di selimut, garuk kepala, pegang HP, "
-              "betulin selimut, usap wajah",
-    "Tolong": "Dua lengan MENYILANG (X) di depan dada, kedua tangan mengepal",
-    "Toilet": "Kepalan satu tangan, KELINGKING diangkat, di depan dada",
-    "Sakit": "Kedua TELUNJUK saling menunjuk di depan dada (tidak bersilang)",
+    "Netral": "TIDAK berisyarat, tangan TERLIHAT. Ganti-ganti: tangan di selimut/perut, "
+              "garuk kepala, pegang HP, betulin selimut, usap wajah, tangan terlipat",
+    "Tolong": "Satu lengan MENYILANG ke dada, tangan di dekat PUNDAK seberang. Jempol + "
+              "telunjuk bentuk CEKLIS, jari lain mengepal. PUNGGUNG tangan menghadap kamera",
+    "Toilet": "Satu tangan: JEMPOL + KELINGKING diangkat, telunjuk ditekuk ke atas jempol, "
+              "jari tengah + manis mengepal",
+    "Sakit": "Lengan diangkat, tangan ditekuk, TELUNJUK menunjuk DAHI, jari lain mengepal",
 }
 ONE_HAND = {"Tolong", "Toilet", "Sakit"}
 

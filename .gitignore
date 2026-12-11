@@ -15,3 +15,4 @@ venv/
 dashboard/logs/*.db
 dashboard/logs/*.csv
 *.md
+dataset/

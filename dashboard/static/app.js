@@ -169,10 +169,6 @@
     $("mqttBrokerInput").value = data.mqtt.broker || "";
     $("mqttPortInput").value = data.mqtt.port || 1883;
     $("mqttPrefixInput").value = data.mqtt.topic_prefix || "signcare/bed";
-
-    if (["none", "gemini", "ollama"].includes(data.config.llm_provider)) {
-      $("llmProviderSelect").value = data.config.llm_provider;
-    }
   }
 
   function renderState(data) {
@@ -193,14 +189,14 @@
     const simMode = data.sim_mode;
     const mqttOn = data.mqtt.connected;
 
-    $("modeBtnText").textContent = simMode ? "Simulasi" : mqttOn ? "MQTT Live" : "MQTT Putus";
+    $("modeBtnText").textContent = simMode ? "Uji Coba" : mqttOn ? "Live (alat asli)" : "Live (belum tersambung)";
     $("modeIcon").className = `pill-icon ${simMode ? "blue" : mqttOn ? "green" : "red"}`;
-    $("modeChipText").textContent = simMode ? "Mode Simulasi" : "MQTT Live";
+    $("modeChipText").textContent = simMode ? "Mode Uji Coba" : "Live (alat asli)";
     $("modeSubtext").textContent = simMode
-      ? "Pengujian lokal tanpa perangkat ESP32"
+      ? "Uji coba di komputer, tanpa alat ESP32"
       : mqttOn
-      ? `Terhubung ke broker ${data.mqtt.broker}`
-      : "Menunggu koneksi broker MQTT";
+      ? `Tersambung ke ${data.mqtt.broker}`
+      : "Menunggu tersambung ke MQTT";
 
     $("quickSimPanel").classList.toggle("hidden", !simMode);
 
@@ -210,19 +206,19 @@
       ? `Topik aktif: ${data.mqtt.topic_prefix}/+/call & status`
       : data.mqtt.last_error
       ? `Info: ${data.mqtt.last_error}`
-      : "Belum terhubung ke broker MQTT.";
+      : "Belum tersambung ke MQTT.";
 
     // KPI Cards + Status Pill Modern
     $("kpiActive").textContent = data.kpis.active_count;
     if (data.kpis.active_count > 0) {
       setStatusPill("kpiActiveBadge", "amber", ICONS.clock, "Menunggu");
     } else {
-      setStatusPill("kpiActiveBadge", "green", ICONS.check, "Terkendali");
+      setStatusPill("kpiActiveBadge", "green", ICONS.check, "Aman");
     }
 
     $("kpiEmergency").textContent = data.kpis.darurat_aktif;
     if (data.kpis.darurat_aktif > 0) {
-      setStatusPill("kpiEmergencyBadge", "red", ICONS.alert, "Tolong");
+      setStatusPill("kpiEmergencyBadge", "red", ICONS.alert, "Mendesak");
     } else {
       setStatusPill("kpiEmergencyBadge", "green", ICONS.shield, "Aman");
     }
@@ -230,11 +226,11 @@
     $("kpiOnline").textContent = `${data.kpis.online_beds}/${data.kpis.total_beds}`;
     const allOnline = data.kpis.total_beds > 0 && data.kpis.online_beds === data.kpis.total_beds;
     if (data.kpis.total_beds === 0) {
-      setStatusPill("kpiOnlineBadge", "neutral", ICONS.clock, "Siaga");
+      setStatusPill("kpiOnlineBadge", "neutral", ICONS.clock, "Menunggu alat");
     } else if (allOnline) {
       setStatusPill("kpiOnlineBadge", "green", ICONS.check, "Normal");
     } else {
-      setStatusPill("kpiOnlineBadge", "amber", ICONS.alert, "Cek Node");
+      setStatusPill("kpiOnlineBadge", "amber", ICONS.alert, "Ada yang putus");
     }
 
     $("kpiTotalShift").textContent = data.kpis.total_calls;
@@ -270,7 +266,7 @@
     // Antrean Panggilan
     const callsList = $("activeCallsList");
     if (!data.active_calls.length) {
-      callsList.innerHTML = `<div class="empty-state">Tidak ada panggilan menunggu.</div>`;
+      callsList.innerHTML = `<div class="empty-state">Belum ada panggilan yang menunggu.</div>`;
     } else {
       callsList.innerHTML = data.active_calls
         .map((c) => {
@@ -311,7 +307,7 @@
             bed_id: btn.dataset.bed,
             call_id: Number(btn.dataset.id),
           });
-          showToast(res.message || "Balasan dikirim.");
+          showToast(res.message || "Balasan sudah dikirim.");
           fetchState();
         });
       });
@@ -369,7 +365,7 @@
 
     const tbody = $("historyTableBody");
     if (!data.history.length) {
-      tbody.innerHTML = `<tr><td colspan="10" class="muted">Belum ada data log shift.</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="10" class="muted">Belum ada catatan panggilan di shift ini.</td></tr>`;
     } else {
       tbody.innerHTML = data.history
         .map((r) => {
@@ -420,14 +416,14 @@
 
   $("refreshBtn").addEventListener("click", () => {
     fetchState();
-    showToast("Data diperbarui.");
+    showToast("Data sudah diperbarui.");
   });
 
   $("modeToggleBtn").addEventListener("click", async () => {
     const next = !(state.latestData?.sim_mode ?? true);
     await apiPost("/api/mode", { sim_mode: next });
     fetchState();
-    showToast(next ? "Mode Simulasi aktif." : "Mode MQTT Live aktif.");
+    showToast(next ? "Mode Uji Coba aktif." : "Mode Live (alat asli) aktif.");
   });
 
   $("testSoundBtn").addEventListener("click", () => {
@@ -494,14 +490,74 @@
   });
 
   $("genSummaryBtn").addEventListener("click", async () => {
-    $("llmOutputBox").textContent = "Menyusun ringkasan shift...";
+    $("llmOutputBox").textContent = "Sedang menyusun rangkuman shift...";
     const res = await apiPost("/api/llm/summary", {
-      provider: $("llmProviderSelect").value,
+      provider: "gemini",
       question: $("llmQuestionInput").value,
     });
-    $("llmOutputBox").textContent = `[${res.exec_mode}]\n\n${res.summary}`;
+    $("llmOutputBox").textContent = res.summary;
+    if (res.exec_mode) {
+      const m = res.exec_mode.match(/^Gemini \((.+)\)$/);
+      if (m) {
+        const prettyModel = m[1]
+          .split("-")
+          .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+          .join(" ");
+        $("llmProviderNote").textContent = `Provided by ${prettyModel}`;
+      } else {
+        $("llmProviderNote").textContent = `Provided by ${res.exec_mode}`;
+      }
+    }
   });
 
+  let tgPollTimer = null;
+
+  async function loadTelegram() {
+    const res = await fetch("/api/telegram").then((r) => r.json());
+    const ready = res.enabled && res.has_token && res.chat_id;
+    $("tgStatusBadge").textContent = ready ? "Tersambung" : "Belum tersambung";
+    $("tgStatusBadge").className = `status-pill ${ready ? "green" : "amber"}`;
+    $("tgConnectBtn").textContent = ready ? "Hubungkan Ulang" : "Hubungkan ke Telegram";
+  }
+
+  $("tgConnectBtn").addEventListener("click", async () => {
+    clearInterval(tgPollTimer);
+    const link = await apiPost("/api/telegram/link", {});
+    if (!link.ok) {
+      showToast(link.message);
+      return;
+    }
+    window.open(link.url, "_blank");
+    $("tgHelpText").textContent = "Menunggu kamu menekan Start di Telegram...";
+    let tries = 0;
+    tgPollTimer = setInterval(async () => {
+      tries += 1;
+      const res = await apiPost("/api/telegram/confirm", { after_update_id: link.after_update_id });
+      if (res.ok) {
+        clearInterval(tgPollTimer);
+        $("tgHelpText").textContent = "Telegram sudah tersambung. Cek chat bot untuk pesan konfirmasi.";
+        showToast(res.message);
+        loadTelegram();
+      } else if (tries >= 40) {
+        clearInterval(tgPollTimer);
+        $("tgHelpText").textContent = "Belum ada Start yang diterima. Klik tombol lagi untuk mencoba ulang.";
+      }
+    }, 3000);
+  });
+
+  $("tgOffBtn").addEventListener("click", async () => {
+    clearInterval(tgPollTimer);
+    const res = await apiPost("/api/telegram/save", { enabled: false });
+    showToast("Notifikasi Telegram dimatikan.");
+    loadTelegram();
+  });
+
+  $("tgTestBtn").addEventListener("click", async () => {
+    const res = await apiPost("/api/telegram/test");
+    showToast(res.message);
+  });
+
+  loadTelegram();
   fetchState();
   setInterval(fetchState, 2000);
 })();

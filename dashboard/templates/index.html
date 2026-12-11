@@ -40,11 +40,11 @@
         </button>
         <button class="nav-pill" data-tab="llm" type="button">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 4.7L19 9.5l-4.2 3.1L16 18l-4-2.7L8 18l1.2-5.4L5 9.5l5.1-1.8z"/></svg>
-          <span>Ringkasan Shift</span>
+          <span>Rangkuman</span>
         </button>
         <button class="nav-pill" data-tab="settings" type="button">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1"/></svg>
-          <span>MQTT</span>
+          <span>Koneksi</span>
         </button>
       </nav>
 
@@ -67,24 +67,24 @@
     <!-- Header Halaman -->
     <section class="page-head">
       <div class="page-title-group">
-        <h1>Monitor Bangsal</h1>
+        <h1>Monitor Pasien</h1>
         <div class="mode-subrow">
-          <span class="mode-chip" id="modeChipText">Mode Simulasi</span>
-          <span class="muted" id="modeSubtext">Pengujian lokal tanpa perangkat ESP32</span>
+          <span class="mode-chip" id="modeChipText">Mode Uji Coba</span>
+          <span class="muted" id="modeSubtext">Uji coba di komputer, tanpa alat ESP32</span>
         </div>
       </div>
       <div class="head-actions">
         <button id="testSoundBtn" class="pill-btn subtle small" type="button">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
-          <span>Tes Suara</span>
+          <span>Coba Suara</span>
         </button>
         <button id="seedDemoBtn" class="pill-btn subtle small" type="button">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 5v14M5 12h14"/></svg>
-          <span>Isi Data Demo</span>
+          <span>Isi Data Contoh</span>
         </button>
         <button id="refreshBtn" class="pill-btn subtle small" type="button">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
-          <span>Refresh</span>
+          <span>Muat Ulang</span>
         </button>
       </div>
     </section>
@@ -95,9 +95,9 @@
         <span class="pulse-icon">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
         </span>
-        <span><strong>TOLONG (PRIORITAS TINGGI):</strong> Segera datangi <strong id="emergencyBedsText"></strong></span>
+        <span><strong>Ada pasien minta tolong!</strong> Segera datangi <strong id="emergencyBedsText"></strong></span>
       </div>
-      <span class="emergency-tag">Prioritas Tinggi</span>
+      <span class="emergency-tag">Mendesak</span>
     </div>
 
     <!-- TAB 1: MONITOR -->
@@ -112,43 +112,43 @@
           <div class="kpi-value-row">
             <span class="kpi-value" id="kpiActive">0</span>
           </div>
-          <span class="kpi-sub">Belum direspons perawat</span>
+          <span class="kpi-sub">Belum ditanggapi perawat</span>
           <div class="micro-bars" id="microBarsActive"></div>
         </section>
 
         <section class="glass-card kpi-card">
           <div class="kpi-top">
-            <span class="kpi-title">Tolong Aktif</span>
+            <span class="kpi-title">Minta Tolong</span>
             <span class="status-pill green" id="kpiEmergencyBadge"></span>
           </div>
           <div class="kpi-value-row">
             <span class="kpi-value" id="kpiEmergency">0</span>
           </div>
-          <span class="kpi-sub">Langsung terkirim (&ge;6 frame)</span>
+          <span class="kpi-sub">Langsung diteruskan ke perawat</span>
           <div class="micro-wave" id="microWaveEmergency"></div>
         </section>
 
         <section class="glass-card kpi-card">
           <div class="kpi-top">
-            <span class="kpi-title">Kasur Online</span>
+            <span class="kpi-title">Kasur Tersambung</span>
             <span class="status-pill green" id="kpiOnlineBadge"></span>
           </div>
           <div class="kpi-value-row">
             <span class="kpi-value" id="kpiOnline">0/0</span>
           </div>
-          <span class="kpi-sub">Status node kasur</span>
+          <span class="kpi-sub">Kasur yang tersambung</span>
           <div class="micro-bars" id="microBarsBeds"></div>
         </section>
 
         <section class="glass-card kpi-card">
           <div class="kpi-top">
-            <span class="kpi-title">Total Shift</span>
+            <span class="kpi-title">Total Panggilan</span>
             <span class="status-pill neutral" id="avgConfidenceBadge"></span>
           </div>
           <div class="kpi-value-row">
             <span class="kpi-value" id="kpiTotalShift">0</span>
           </div>
-          <span class="kpi-sub">Panggilan tercatat</span>
+          <span class="kpi-sub">Tercatat selama shift ini</span>
           <div class="micro-wave" id="microWaveShift"></div>
         </section>
       </div>
@@ -160,12 +160,12 @@
           <section class="glass-card">
             <div class="card-head-inline">
               <div class="card-head-text">
-                <h2>Antrean Panggilan</h2>
-                <p class="muted">Klik <strong>Menuju</strong> untuk mengirim balasan ke OLED kasur</p>
+                <h2>Daftar Pasien yang Memanggil</h2>
+                <p class="muted">Tekan <strong>Menuju</strong> agar pasien tahu perawat sedang datang</p>
               </div>
             </div>
             <div id="activeCallsList" class="calls-list">
-              <div class="empty-state">Tidak ada panggilan menunggu.</div>
+              <div class="empty-state">Belum ada panggilan yang menunggu.</div>
             </div>
           </section>
 
@@ -173,8 +173,8 @@
           <section class="glass-card">
             <div class="card-head-inline">
               <div class="card-head-text">
-                <h2>Distribusi Prioritas Shift</h2>
-                <p class="muted">Proporsi panggilan berdasarkan tingkat prioritas</p>
+                <h2>Seberapa Mendesak Panggilannya</h2>
+                <p class="muted">Seberapa sering tiap jenis panggilan muncul</p>
               </div>
               <span class="status-pill neutral" id="distTotalLabel">0 panggilan</span>
             </div>
@@ -221,8 +221,8 @@
           <section class="glass-card" id="quickSimPanel">
             <div class="card-head-inline">
               <div class="card-head-text">
-                <h2>Simulator Kasur</h2>
-                <p class="muted">Uji panggilan tanpa hardware ESP32</p>
+                <h2>Alat Penguji Kasur</h2>
+                <p class="muted">Coba kirim panggilan tanpa alat ESP32</p>
               </div>
             </div>
             <div class="form-grid">
@@ -231,18 +231,18 @@
                 <select id="simBedSelect"></select>
               </label>
               <label>
-                <span>Isyarat</span>
+                <span>Gerakan tangan</span>
                 <select id="simLabelSelect"></select>
               </label>
             </div>
             <label class="checkbox-row">
               <input type="checkbox" id="simDarkCheck" />
-              <span>Ruang gelap (LED hangat ON)</span>
+              <span>Ruangan gelap (lampu hangat menyala)</span>
             </label>
-            <button id="sendSimCallBtn" class="pill-btn dark full" type="button">Kirim Panggilan</button>
+            <button id="sendSimCallBtn" class="pill-btn dark full" type="button">Kirim Panggilan Percobaan</button>
             <div class="btn-row two-col">
-              <button id="setOnlineBtn" class="pill-btn subtle full" type="button">Set Online</button>
-              <button id="setOfflineBtn" class="pill-btn subtle full" type="button">Putuskan</button>
+              <button id="setOnlineBtn" class="pill-btn subtle full" type="button">Anggap Tersambung</button>
+              <button id="setOfflineBtn" class="pill-btn subtle full" type="button">Anggap Putus</button>
             </div>
           </section>
         </div>
@@ -254,14 +254,14 @@
       <div class="history-grid">
         <section class="glass-card">
           <div class="card-head-inline">
-            <h2>Panggilan per Isyarat</h2>
+            <h2>Panggilan Berdasarkan Gerakan Tangan</h2>
           </div>
           <div id="chartByLabel" class="bar-chart-list"></div>
         </section>
 
         <section class="glass-card">
           <div class="card-head-inline">
-            <h2>Panggilan per Kasur</h2>
+            <h2>Panggilan Berdasarkan Kasur</h2>
           </div>
           <div id="chartByBed" class="bar-chart-list"></div>
         </section>
@@ -270,12 +270,12 @@
       <section class="glass-card">
         <div class="card-head-inline">
           <div class="card-head-text">
-            <h2>Log Shift</h2>
-            <p class="muted">Rekaman panggilan tersimpan lokal di SQLite</p>
+            <h2>Catatan Panggilan</h2>
+            <p class="muted">Catatan panggilan tersimpan di komputer ini</p>
           </div>
           <div class="btn-row">
-            <a href="/api/export.csv" class="pill-btn primary-soft small">Unduh CSV</a>
-            <button id="resetLogBtn" class="pill-btn subtle small" type="button">Reset Log</button>
+            <a href="/api/export.csv" class="pill-btn primary-soft small">Unduh (Excel/CSV)</a>
+            <button id="resetLogBtn" class="pill-btn subtle small" type="button">Hapus Semua Catatan</button>
           </div>
         </div>
         <div class="table-wrap">
@@ -284,12 +284,12 @@
               <tr>
                 <th>Waktu</th>
                 <th>Kasur</th>
-                <th>Isyarat</th>
+                <th>Permintaan</th>
                 <th>Prioritas</th>
-                <th>Conf</th>
+                <th>Akurasi</th>
                 <th>Jarak</th>
-                <th>LDR</th>
-                <th>LED</th>
+                <th>Cahaya</th>
+                <th>Lampu</th>
                 <th>Status</th>
                 <th>Sumber</th>
               </tr>
@@ -305,30 +305,23 @@
       <section class="glass-card">
         <div class="card-head-inline">
           <div class="card-head-text">
-            <h2>Ringkasan Serah Terima Shift</h2>
-            <p class="muted">Ringkasan faktual berdasarkan log panggilan shift (non-klinis)</p>
+            <h2>Rangkuman Pergantian Shift</h2>
+            <p class="muted">Rangkuman panggilan pasien selama shift, disusun dari catatan asli (bukan diagnosis medis)</p>
           </div>
         </div>
 
         <div class="llm-controls">
-          <label>
-            <span>Provider</span>
-            <select id="llmProviderSelect">
-              <option value="none">Faktual Lokal (Offline)</option>
-              <option value="gemini">Google Gemini</option>
-              <option value="ollama">Ollama Lokal</option>
-            </select>
-          </label>
           <label class="grow">
             <span>Tanya Log (opsional)</span>
             <input type="text" id="llmQuestionInput" placeholder="Contoh: Kasur mana yang paling sering minta bantuan toilet?" />
           </label>
-          <button id="genSummaryBtn" class="pill-btn dark" type="button">Buat Ringkasan</button>
+          <button id="genSummaryBtn" class="pill-btn dark" type="button">Buat Rangkuman</button>
         </div>
 
         <div id="llmOutputBox" class="llm-output">
-          <span class="muted">Klik <strong>Buat Ringkasan</strong> untuk menampilkan laporan shift.</span>
+          <span class="muted">Klik <strong>Buat Rangkuman</strong> untuk melihat rangkuman shift.</span>
         </div>
+        <p id="llmProviderNote" class="muted" style="margin-top: 8px; font-size: 0.78rem; text-align: right;">Provided by Gemini 3.5 Flash Lite</p>
       </section>
     </main>
 
@@ -337,15 +330,15 @@
       <section class="glass-card">
         <div class="card-head-inline">
           <div class="card-head-text">
-            <h2>Koneksi MQTT Online</h2>
-            <p class="muted">Konfigurasi broker untuk komunikasi dua arah dengan ESP32 DevKit</p>
+            <h2>Koneksi ke Internet (MQTT)</h2>
+            <p class="muted">Atur koneksi agar dashboard dan alat di kasur pasien bisa saling berkirim pesan</p>
           </div>
           <span class="status-pill amber" id="mqttStatusBadge">Terputus</span>
         </div>
 
         <div class="form-grid three-col">
           <label>
-            <span>Broker</span>
+            <span>Alamat Server</span>
             <input type="text" id="mqttBrokerInput" />
           </label>
           <label>
@@ -353,7 +346,7 @@
             <input type="number" id="mqttPortInput" min="1" max="65535" />
           </label>
           <label>
-            <span>Prefix Topik</span>
+            <span>Nama Awalan Jalur</span>
             <input type="text" id="mqttPrefixInput" />
           </label>
         </div>
@@ -363,6 +356,25 @@
           <button id="mqttDisconnectBtn" class="pill-btn subtle" type="button">Putuskan</button>
         </div>
         <p id="mqttInfoText" class="muted small-txt" style="margin-top:12px;"></p>
+      </section>
+
+      <section class="glass-card">
+        <div class="card-head-inline">
+          <div class="card-head-text">
+            <h2>Notifikasi Telegram</h2>
+            <p class="muted">Kirim pesan ke HP perawat saat ada pasien memanggil</p>
+          </div>
+          <span class="status-pill amber" id="tgStatusBadge">Belum diatur</span>
+        </div>
+
+        <div class="btn-row">
+          <button id="tgConnectBtn" class="pill-btn dark" type="button">Hubungkan ke Telegram</button>
+          <button id="tgTestBtn" class="pill-btn subtle" type="button">Kirim Pesan Tes</button>
+          <button id="tgOffBtn" class="pill-btn subtle" type="button">Matikan</button>
+        </div>
+        <p id="tgHelpText" class="muted small-txt" style="margin-top:12px;">
+          Ganti perawat atau ganti shift? Klik <strong>Hubungkan Ulang</strong>, buka link bot di Telegram HP perawat yang bertugas, lalu tekan <strong>Start</strong>, maka notifikasi otomatis pindah ke akun tersebut.
+        </p>
       </section>
     </main>
   </div>

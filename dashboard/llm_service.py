@@ -9,6 +9,7 @@ Guardrail wajib:
 from __future__ import annotations
 
 from collections import defaultdict
+import re
 import pandas as pd
 import requests
 
@@ -25,10 +26,24 @@ SYSTEM_PROMPT = (
     "Tugas Anda HANYA merangkum log panggilan pasien secara faktual dan menjawab pertanyaan "
     "berdasarkan data log yang diberikan.\n"
     "ATURAN KERAS:\n"
-    "1. Gunakan HANYA angka dan waktu yang tertulis di data log aktual.\n"
+    "1. Gunakan HANYA angka, label, dan waktu yang tertulis di data log aktual.\n"
     "2. DILARANG KERAS membuat diagnosis medis, saran klinis, rekomendasi obat, atau menebak penyebab keluhan.\n"
-    "3. Gunakan bahasa Indonesia yang ringkas, jelas, dan profesional untuk serah terima shift."
+    "3. Jika pertanyaan di luar data log shift (misalnya pertanyaan medis atau topik umum), tolak singkat dan arahkan ke data log.\n"
+    "4. FORMAT OUTPUT WAJIB TEKS POLOS (PLAIN TEXT): DILARANG memakai Markdown seperti **tebal**, *miring*, # judul, atau backtick (`).\n"
+    "5. Tulis ringkas, rapi, maksimal 4-5 baris; gunakan tanda hubung '- ' di awal baris jika merinci per kasur atau per jenis panggilan."
 )
+
+
+def _sanitize_llm_output(text: str) -> str:
+    """Bersihkan sisa format Markdown agar tampil rapi di kotak plain-text."""
+    cleaned = text.strip()
+    cleaned = re.sub(r"\*\*(.+?)\*\*", r"\1", cleaned)
+    cleaned = re.sub(r"__(.+?)__", r"\1", cleaned)
+    cleaned = re.sub(r"`([^`]+)`", r"\1", cleaned)
+    cleaned = re.sub(r"(?m)^#{1,6}\s+", "", cleaned)
+    cleaned = re.sub(r"(?m)^\*\s+", "- ", cleaned)
+    cleaned = re.sub(r"\n{3,}", "\n\n", cleaned)
+    return cleaned.strip()
 
 
 def build_factual_summary(df: pd.DataFrame) -> str:
@@ -153,7 +168,7 @@ def generate_shift_summary(
                 "Fallback Lokal (API Key Kosong)",
             )
         try:
-            text = _call_gemini(user_prompt, gemini_api_key, gemini_model)
+            text = _sanitize_llm_output(_call_gemini(user_prompt, gemini_api_key, gemini_model))
             return text, f"Gemini ({gemini_model})"
         except Exception as exc:
             return (
@@ -164,7 +179,7 @@ def generate_shift_summary(
 
     if provider == "ollama":
         try:
-            text = _call_ollama(user_prompt, ollama_base_url, ollama_model)
+            text = _sanitize_llm_output(_call_ollama(user_prompt, ollama_base_url, ollama_model))
             return text, f"Ollama ({ollama_model})"
         except Exception as exc:
             return (

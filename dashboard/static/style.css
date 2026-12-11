@@ -637,7 +637,9 @@ label {
   color: var(--text-muted);
 }
 
-select, input[type="text"], input[type="number"] {
+.tab-panel > .glass-card + .glass-card { margin-top: 16px; }
+
+select, input[type="text"], input[type="number"], input[type="password"] {
   font-family: inherit;
   font-size: 0.83rem;
   padding: 8px 10px;

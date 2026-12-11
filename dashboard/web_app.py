@@ -37,6 +37,14 @@ from config import (
 from llm_service import generate_shift_summary
 from mqtt_client import SignCareMQTTClient
 from simulator import DEFAULT_BEDS, seed_demo_shift, simulate_bed_status, simulate_call
+from telegram_alert import (
+    detect_chat_id,
+    get_bot_link,
+    get_settings as get_telegram_settings,
+    mask_token,
+    save_settings as save_telegram_settings,
+    send_telegram_text,
+)
 from storage import (
     acknowledge_bed_calls,
     clear_all_logs,
@@ -125,7 +133,7 @@ def api_state() -> Response:
                 "beds": list(DEFAULT_BEDS),
                 "actionable_labels": list(ACTIONABLE_LABELS),
                 "label_display": LABEL_DISPLAY,
-                "telegram_enabled": TELEGRAM_ENABLED,
+                "telegram_enabled": bool(get_telegram_settings()["enabled"]),
                 "llm_provider": LLM_PROVIDER,
                 "gemini_model": GEMINI_MODEL,
                 "ollama_model": OLLAMA_MODEL,
@@ -228,6 +236,65 @@ def api_mqtt_connect() -> Response:
 def api_mqtt_disconnect() -> Response:
     mqtt_manager.disconnect()
     return jsonify({"ok": True, "message": "Koneksi MQTT diputus.", "connected": False})
+
+
+@app.route("/api/telegram", methods=["GET"])
+def api_telegram_get() -> Response:
+    s = get_telegram_settings()
+    return jsonify(
+        {
+            "enabled": bool(s["enabled"]),
+            "has_token": bool(s["bot_token"]),
+            "token_masked": mask_token(s["bot_token"]),
+            "chat_id": s["chat_id"],
+        }
+    )
+
+
+@app.route("/api/telegram/save", methods=["POST"])
+def api_telegram_save() -> Response:
+    data = request.get_json(silent=True) or {}
+    save_telegram_settings(
+        enabled=bool(data.get("enabled", False)),
+        bot_token=str(data.get("bot_token") or ""),
+        chat_id=str(data["chat_id"]) if data.get("chat_id") else None,
+    )
+    return jsonify({"ok": True, "message": "Pengaturan Telegram disimpan."})
+
+
+@app.route("/api/telegram/detect", methods=["POST"])
+def api_telegram_detect() -> Response:
+    data = request.get_json(silent=True) or {}
+    chat_id, msg = detect_chat_id(str(data.get("bot_token") or "") or None)
+    return jsonify({"ok": chat_id is not None, "chat_id": chat_id, "message": msg})
+
+
+@app.route("/api/telegram/link", methods=["POST"])
+def api_telegram_link() -> Response:
+    data = request.get_json(silent=True) or {}
+    token = str(data.get("bot_token") or "").strip()
+    if token:
+        save_telegram_settings(enabled=bool(get_telegram_settings()["enabled"]), bot_token=token, chat_id=None)
+    url, last_id, msg = get_bot_link()
+    return jsonify({"ok": url is not None, "url": url, "after_update_id": last_id, "message": msg})
+
+
+@app.route("/api/telegram/confirm", methods=["POST"])
+def api_telegram_confirm() -> Response:
+    """Cek apakah user sudah menekan Start di bot; jika ya, simpan Chat ID & aktifkan."""
+    data = request.get_json(silent=True) or {}
+    chat_id, msg = detect_chat_id(None, int(data.get("after_update_id") or 0))
+    if chat_id is None:
+        return jsonify({"ok": False, "message": msg})
+    save_telegram_settings(enabled=True, bot_token=None, chat_id=chat_id)
+    send_telegram_text("SignCare tersambung. Notifikasi panggilan pasien akan dikirim ke sini.")
+    return jsonify({"ok": True, "chat_id": chat_id, "message": "Telegram berhasil tersambung."})
+
+
+@app.route("/api/telegram/test", methods=["POST"])
+def api_telegram_test() -> Response:
+    ok, msg = send_telegram_text("Tes dari SignCare: Telegram sudah tersambung.")
+    return jsonify({"ok": ok, "message": msg})
 
 
 @app.route("/api/reset", methods=["POST"])
